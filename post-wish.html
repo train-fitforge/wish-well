@@ -4,773 +4,305 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Share a wish with the Wish Well community.">
-  <title>Post a Wish | Wish Well</title>
-
+  <title>Post a Wish | WISH WELL</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
   <style>
-    :root {
-      --black: #101010;
-      --white: #ffffff;
-      --cream: #f7f6f2;
-      --gray: #777777;
-      --border: #e8e8e8;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
+      margin: 0;
+      background: #f8f7f5;
+      color: #171717;
       font-family: 'DM Sans', sans-serif;
-      color: var(--black);
-      background: white;
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, input, select, textarea {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    .container {
-      width: min(1160px, 90%);
-      margin: auto;
-    }
-
     header {
-      background: white;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .navbar {
-      min-height: 78px;
+      background: #111;
+      color: white;
+      padding: 22px 7%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 25px;
+      gap: 20px;
+      flex-wrap: wrap;
     }
-
     .logo {
+      color: white;
+      text-decoration: none;
+      font-family: 'Playfair Display', serif;
       font-size: 25px;
-      font-weight: 700;
       letter-spacing: 3px;
     }
-
-    .logo span {
-      font-family: 'Playfair Display', serif;
-      font-weight: 500;
-    }
-
-    .navlinks {
-      display: flex;
-      gap: 28px;
-      align-items: center;
+    nav { display: flex; gap: 24px; flex-wrap: wrap; }
+    nav a {
+      color: #ddd;
+      text-decoration: none;
       font-size: 13px;
-      font-weight: 600;
     }
-
-    .navlinks a:hover {
-      color: var(--gray);
+    nav a:hover { color: white; }
+    main {
+      width: min(900px, 90%);
+      margin: 65px auto;
     }
-
-    .nav-actions {
-      display: flex;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      padding: 12px 20px;
-      border: 1px solid var(--black);
-      border-radius: 4px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .btn-dark {
-      background: var(--black);
-      color: white;
-    }
-
-    .btn-light {
-      background: white;
-      color: var(--black);
-    }
-
-    .menu-toggle {
-      display: none;
-      background: none;
-      border: none;
-      font-size: 25px;
-    }
-
-    .hero {
-      background: var(--cream);
-      padding: 65px 0;
-    }
-
     .eyebrow {
       font-size: 11px;
       letter-spacing: 3px;
-      font-weight: 700;
-      color: var(--gray);
-      margin-bottom: 17px;
+      color: #777;
+      text-transform: uppercase;
     }
-
-    h1, h2, h3 {
-      font-family: 'Playfair Display', serif;
-      font-weight: 500;
-    }
-
     h1 {
-      font-size: clamp(40px, 6vw, 58px);
-      margin-bottom: 15px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 6vw, 58px);
+      font-weight: 500;
+      margin: 12px 0;
     }
-
-    .hero p {
-      color: var(--gray);
-      line-height: 1.8;
-      font-size: 14px;
-      max-width: 580px;
+    .intro {
+      color: #666;
+      line-height: 1.7;
+      max-width: 600px;
+      margin-bottom: 35px;
     }
-
-    .main-section {
-      padding: 65px 0 100px;
-    }
-
     .layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.5fr) minmax(260px, .8fr);
-      gap: 45px;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 25px;
       align-items: start;
     }
-
-    .form-card {
-      border: 1px solid var(--border);
-      padding: 35px;
-      border-radius: 5px;
+    .panel {
+      background: white;
+      border: 1px solid #e7e5e1;
+      padding: 30px;
     }
-
-    .form-card h2 {
-      font-size: 28px;
-      margin-bottom: 10px;
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+      font-size: 25px;
+      margin: 0 0 25px;
     }
-
-    .form-intro {
-      color: var(--gray);
-      font-size: 13px;
-      line-height: 1.7;
-      margin-bottom: 30px;
-    }
-
-    .form-group {
-      margin-bottom: 23px;
-    }
-
     label {
       display: block;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
-      margin-bottom: 9px;
+      margin: 20px 0 8px;
     }
-
-    .optional {
-      color: var(--gray);
-      font-weight: 400;
-    }
-
     input, select, textarea {
       width: 100%;
-      border: 1px solid #dedede;
-      padding: 14px;
-      border-radius: 4px;
-      background: white;
-      outline: none;
-      font-size: 13px;
-      color: var(--black);
+      border: 1px solid #dedbd6;
+      background: #fff;
+      padding: 13px;
+      font: inherit;
+      font-size: 14px;
+      border-radius: 0;
     }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--black);
-    }
-
     textarea {
-      min-height: 125px;
+      min-height: 120px;
       resize: vertical;
-      line-height: 1.7;
     }
-
-    .hint {
-      font-size: 11px;
-      color: var(--gray);
-      margin-top: 7px;
-      line-height: 1.6;
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #999;
+      outline-offset: 2px;
     }
-
-    .type-options {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .type-option {
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 16px;
-      cursor: pointer;
+    .choices {
       display: flex;
       gap: 10px;
-      align-items: center;
-      font-size: 13px;
     }
-
-    .type-option:has(input:checked) {
-      border-color: var(--black);
-      background: var(--cream);
+    .choices label {
+      flex: 1;
+      border: 1px solid #dedbd6;
+      padding: 13px;
+      margin: 0;
+      font-weight: 500;
+      cursor: pointer;
     }
-
-    .type-option input {
-      width: auto;
-      accent-color: var(--black);
+    .choices input { width: auto; margin-right: 7px; }
+    .hint {
+      font-size: 11px;
+      color: #888;
+      line-height: 1.6;
+      margin-top: 7px;
     }
-
-    .submit-button {
+    button {
       width: 100%;
-      padding: 16px;
-      background: var(--black);
+      background: #111;
       color: white;
-      border: none;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 13px;
-      margin-top: 10px;
+      border: 1px solid #111;
+      padding: 16px;
+      margin-top: 25px;
+      font: inherit;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
     }
-
-    .submit-button:hover {
-      background: #383838;
+    button:hover { background: #333; }
+    .preview {
+      background: #f2f0ed;
+      padding: 25px;
+      min-height: 230px;
     }
-
-    .preview-card {
-      background: var(--cream);
-      padding: 28px;
-      border-radius: 5px;
-      position: sticky;
-      top: 110px;
-    }
-
-    .preview-card h2 {
-      font-size: 25px;
-      margin-bottom: 22px;
-    }
-
-    .preview-image {
-      height: 170px;
-      background: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 55px;
-      margin-bottom: 20px;
-    }
-
-    .preview-category {
+    .preview-label {
       font-size: 10px;
       letter-spacing: 2px;
-      color: var(--gray);
+      color: #777;
       text-transform: uppercase;
-      margin-bottom: 10px;
     }
-
-    .preview-title {
+    .preview h3 {
+      font-family: 'Playfair Display', serif;
       font-size: 24px;
-      margin-bottom: 12px;
+      font-weight: 500;
+      margin: 18px 0 10px;
       overflow-wrap: anywhere;
     }
-
-    .preview-description {
-      font-size: 12px;
-      color: var(--gray);
-      line-height: 1.8;
-      overflow-wrap: anywhere;
-      white-space: pre-wrap;
-    }
-
-    .preview-price {
-      border-top: 1px solid #ddd;
-      margin-top: 20px;
-      padding-top: 18px;
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .preview-label {
-      font-size: 11px;
-      color: var(--gray);
-      font-weight: 400;
-      margin-top: 5px;
-    }
-
-    .notice {
-      background: #f3f3f3;
-      padding: 18px;
-      border-left: 3px solid var(--black);
-      font-size: 11px;
-      line-height: 1.8;
-      color: #666;
-      margin-top: 25px;
-    }
-
-    .message {
-      display: none;
-      background: var(--cream);
-      border: 1px solid var(--border);
-      padding: 20px;
-      margin-top: 20px;
-      border-radius: 4px;
+    .preview p {
       font-size: 13px;
-      line-height: 1.8;
+      color: #666;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
     }
-
-    footer {
-      background: var(--black);
-      color: white;
-      padding: 45px 0 25px;
-    }
-
-    .footer-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 30px;
-      flex-wrap: wrap;
-      padding-bottom: 30px;
-    }
-
-    .footer-links h4 {
-      font-size: 11px;
-      letter-spacing: 2px;
-      margin-bottom: 15px;
-    }
-
-    .footer-links a {
-      display: block;
+    .notice {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #dedbd6;
       font-size: 12px;
+      color: #666;
+      line-height: 1.6;
+    }
+    footer {
+      background: #111;
       color: #aaa;
-      margin-bottom: 12px;
-    }
-
-    .copyright {
-      border-top: 1px solid #333;
-      padding-top: 20px;
-      color: #888;
+      text-align: center;
+      padding: 30px;
       font-size: 11px;
+      letter-spacing: 1px;
     }
-
-    @media(max-width: 850px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-
-      .preview-card {
-        position: static;
-      }
-    }
-
-    @media(max-width: 650px) {
-      .navbar {
-        min-height: 70px;
-      }
-
-      .menu-toggle {
-        display: block;
-      }
-
-      .navlinks {
-        display: none;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        width: 100%;
-        background: white;
-        padding: 25px 5%;
-        flex-direction: column;
-        align-items: flex-start;
-        border-bottom: 1px solid var(--border);
-      }
-
-      .navlinks.open {
-        display: flex;
-      }
-
-      .nav-actions .btn {
-        padding: 9px 11px;
-        font-size: 10px;
-      }
-
-      .form-card {
-        padding: 22px;
-      }
-
-      .type-options {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 700px) {
+      .layout { grid-template-columns: 1fr; }
+      main { margin: 40px auto; }
+      .panel { padding: 22px; }
     }
   </style>
 </head>
-
 <body>
-
-<header>
-  <div class="container navbar">
-
-    <a href="index.html" class="logo">WISH <span>WELL.</span></a>
-
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
-
-    <nav class="navlinks" id="navLinks">
+  <header>
+    <a class="logo" href="index.html">WISH WELL</a>
+    <nav>
       <a href="index.html">Home</a>
-      <a href="explore.html">Explore Wishes</a>
-      <a href="how-it-works.html">How It Works</a>
-      <a href="safety.html">Safety</a>
+      <a href="explore.html">Explore</a>
+      <a href="post-wish.html">Post a Wish</a>
     </nav>
+  </header>
 
-    <div class="nav-actions">
-      <a href="account.html" class="btn btn-light">Log In</a>
-      <a href="post-wish.html" class="btn btn-dark">Post a Wish</a>
-    </div>
-
-  </div>
-</header>
-
-<section class="hero">
-  <div class="container">
-    <div class="eyebrow">YOUR WISH STARTS HERE</div>
-    <h1>Share your wish.</h1>
-    <p>
-      Tell the community about something you would love to have.
-      Every wish starts with sharing your story.
+  <main>
+    <div class="eyebrow">Share something meaningful</div>
+    <h1>Post a Wish.</h1>
+    <p class="intro">
+      Have something you've been hoping for? Create a wish and share what
+      would make a difference to you.
     </p>
-  </div>
-</section>
-
-<main class="main-section">
-  <div class="container">
 
     <div class="layout">
-
-      <section class="form-card">
-
-        <h2>Create your wish</h2>
-        <p class="form-intro">
-          Give your wish a title, choose a category, and explain
-          why it would mean something to you.
-        </p>
+      <section class="panel">
+        <h2>Your wish details</h2>
 
         <form id="wishForm">
+          <label for="title">Wish title</label>
+          <input id="title" type="text" maxlength="70"
+                 placeholder="What are you wishing for?" required>
 
-          <div class="form-group">
-            <label>What would you like? *</label>
-            <input
-              type="text"
-              id="wishTitle"
-              maxlength="70"
-              placeholder="Example: A new basketball"
-              required
-            >
-            <p class="hint">Keep your title short and clear.</p>
+          <label for="category">Category</label>
+          <select id="category" required>
+            <option value="">Choose a category</option>
+            <option>Technology</option>
+            <option>Clothing</option>
+            <option>Sports</option>
+            <option>Books</option>
+            <option>Home</option>
+            <option>Experiences</option>
+            <option>Other</option>
+          </select>
+
+          <label>Is this a need or a want?</label>
+          <div class="choices">
+            <label><input type="radio" name="type" value="Need" required> Need</label>
+            <label><input type="radio" name="type" value="Want"> Want</label>
           </div>
 
-          <div class="form-group">
-            <label>Wish category *</label>
-            <select id="wishCategory" required>
-              <option value="">Choose a category</option>
-              <option>Sports</option>
-              <option>Electronics</option>
-              <option>Clothing</option>
-              <option>School</option>
-              <option>Home</option>
-              <option>Hobbies</option>
-              <option>Books</option>
-              <option>Essentials</option>
-              <option>Other</option>
-            </select>
-          </div>
+          <label for="price">Estimated price (optional)</label>
+          <input id="price" type="number" min="0" max="100000"
+                 placeholder="Example: 50">
 
-          <div class="form-group">
-            <label>Is this a need or a want? *</label>
+          <label for="description">Tell us about your wish</label>
+          <textarea id="description" maxlength="500"
+                    placeholder="Why are you wishing for this?"></textarea>
 
-            <div class="type-options">
-              <label class="type-option">
-                <input type="radio" name="wishType" value="Need" required>
-                A need
-              </label>
+          <label for="link">Product link (optional)</label>
+          <input id="link" type="url" placeholder="https://example.com">
+          <p class="hint">Only share links from websites you trust.</p>
 
-              <label class="type-option">
-                <input type="radio" name="wishType" value="Want">
-                A want
-              </label>
-            </div>
-
-            <p class="hint">
-              Both needs and wants are welcome.
-            </p>
-          </div>
-
-          <div class="form-group">
-            <label>Estimated price in USD *</label>
-            <input
-              type="number"
-              id="wishPrice"
-              min="1"
-              max="10000"
-              step="0.01"
-              placeholder="Example: 75"
-              required
-            >
-            <p class="hint">
-              Enter an estimated item price, not shipping costs.
-            </p>
-          </div>
-
-          <div class="form-group">
-            <label>Tell us about your wish *</label>
-            <textarea
-              id="wishDescription"
-              maxlength="600"
-              placeholder="Why would this item mean something to you? What would you use it for?"
-              required
-            ></textarea>
-            <p class="hint">Maximum 600 characters.</p>
-          </div>
-
-          <div class="form-group">
-            <label>Product link <span class="optional">(optional)</span></label>
-            <input
-              type="url"
-              id="wishLink"
-              placeholder="https://example.com/product"
-            >
-            <p class="hint">
-              You can share a link to the item. Only use a trusted shopping website.
-            </p>
-          </div>
-
-          <button type="submit" class="submit-button">
-            Preview My Wish →
-          </button>
-
+          <button type="submit">Preview my wish</button>
         </form>
+      </section>
 
-        <div class="message" id="demoMessage">
-          <strong>Your preview is ready!</strong>
-          <p>
-            This is a demonstration. Your wish has NOT been published
-            or sent to anyone. We'll connect accounts, secure storage,
-            and wish moderation before real submissions are accepted.
-          </p>
+      <aside>
+        <div class="preview">
+          <div class="preview-label">Live preview</div>
+          <h3 id="previewTitle">Your wish title</h3>
+          <p id="previewCategory">Your category will appear here.</p>
+          <p id="previewDescription">Your description will appear here.</p>
+          <p id="previewPrice"></p>
+          <p id="previewType"></p>
         </div>
 
         <div class="notice">
-          <strong>Privacy matters.</strong>
+          <strong>Your privacy matters.</strong><br>
           Never include your home address, phone number, school,
           passwords, or other private information in a wish.
-          All real submissions will need to be reviewed before appearing publicly.
+          This page is currently a demonstration and does not publish
+          or save wishes.
         </div>
-
-      </section>
-
-      <aside class="preview-card">
-
-        <div class="eyebrow">LIVE PREVIEW</div>
-        <h2>Your wish card</h2>
-
-        <div class="preview-image" id="previewImage">♡</div>
-
-        <div class="preview-category" id="previewCategory">
-          YOUR CATEGORY
-        </div>
-
-        <h3 class="preview-title" id="previewTitle">
-          Your wish title
-        </h3>
-
-        <p class="preview-description" id="previewDescription">
-          Your description will appear here as you fill out the form.
-        </p>
-
-        <div class="preview-price">
-          <span id="previewPrice">$0.00</span>
-          <div class="preview-label">Estimated item price</div>
-        </div>
-
       </aside>
-
     </div>
+  </main>
 
-  </div>
-</main>
+  <footer>WISH WELL · A LITTLE KINDNESS GOES A LONG WAY</footer>
 
-<footer>
-  <div class="container">
+  <script>
+    const title = document.getElementById('title');
+    const category = document.getElementById('category');
+    const description = document.getElementById('description');
+    const price = document.getElementById('price');
 
-    <div class="footer-top">
-
-      <div>
-        <a href="index.html" class="logo">WISH <span>WELL.</span></a>
-        <p style="color:#aaa;font-size:12px;line-height:1.8;margin-top:14px;">
-          Bringing people together through generosity and kindness.
-        </p>
-      </div>
-
-      <div class="footer-links">
-        <h4>EXPLORE</h4>
-        <a href="explore.html">Browse Wishes</a>
-        <a href="post-wish.html">Post a Wish</a>
-        <a href="how-it-works.html">How It Works</a>
-      </div>
-
-      <div class="footer-links">
-        <h4>ACCOUNT</h4>
-        <a href="account.html">Log In</a>
-        <a href="my-wishes.html">My Wishes</a>
-      </div>
-
-      <div class="footer-links">
-        <h4>HELP</h4>
-        <a href="safety.html">Safety</a>
-        <a href="index.html">Home</a>
-      </div>
-
-    </div>
-
-    <div class="copyright">
-      © 2026 WISH WELL. All rights reserved.
-    </div>
-
-  </div>
-</footer>
-
-<script>
-  const titleInput = document.getElementById('wishTitle');
-  const categoryInput = document.getElementById('wishCategory');
-  const priceInput = document.getElementById('wishPrice');
-  const descriptionInput = document.getElementById('wishDescription');
-  const form = document.getElementById('wishForm');
-  const demoMessage = document.getElementById('demoMessage');
-
-  const icons = {
-    Sports: '⚽',
-    Electronics: '💻',
-    Clothing: '👟',
-    School: '🎒',
-    Home: '🏠',
-    Hobbies: '🎨',
-    Books: '📚',
-    Essentials: '♡',
-    Other: '✧'
-  };
-
-  function updatePreview() {
-    document.getElementById('previewTitle').textContent =
-      titleInput.value.trim() || 'Your wish title';
-
-    document.getElementById('previewCategory').textContent =
-      categoryInput.value || 'YOUR CATEGORY';
-
-    document.getElementById('previewImage').textContent =
-      icons[categoryInput.value] || '♡';
-
-    document.getElementById('previewDescription').textContent =
-      descriptionInput.value.trim() ||
-      'Your description will appear here as you fill out the form.';
-
-    const price = Number(priceInput.value);
-
-    document.getElementById('previewPrice').textContent =
-      price > 0 && price <= 10000
-        ? price.toLocaleString('en-US', {
-            style: 'currency',
-            currency: 'USD'
-          })
-        : '$0.00';
-  }
-
-  titleInput.addEventListener('input', updatePreview);
-  categoryInput.addEventListener('change', updatePreview);
-  priceInput.addEventListener('input', updatePreview);
-  descriptionInput.addEventListener('input', updatePreview);
-
-  form.addEventListener('submit', function(event) {
-    event.preventDefault();
-
-    const price = Number(priceInput.value);
-
-    if (price < 1 || price > 10000 || !Number.isFinite(price)) {
-      alert('Please enter a price between $1 and $10,000.');
-      return;
-    }
-
-    const link = document.getElementById('wishLink').value.trim();
-
-    if (link) {
-      try {
-        const parsed = new URL(link);
-
-        if (parsed.protocol !== 'https:') {
-          alert('Please use a secure HTTPS product link.');
-          return;
-        }
-      } catch {
-        alert('Please enter a valid product link.');
-        return;
-      }
-    }
-
-    updatePreview();
-
-    demoMessage.style.display = 'block';
-    demoMessage.scrollIntoView({
-      behavior: 'smooth',
-      block: 'center'
+    title.addEventListener('input', () => {
+      document.getElementById('previewTitle').textContent =
+        title.value || 'Your wish title';
     });
-  });
 
-  const menuToggle = document.getElementById('menuToggle');
-  const navLinks = document.getElementById('navLinks');
-
-  menuToggle.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('open');
-    menuToggle.textContent = open ? '✕' : '☰';
-    menuToggle.setAttribute('aria-expanded', open);
-  });
-
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuToggle.textContent = '☰';
-      menuToggle.setAttribute('aria-expanded', 'false');
+    category.addEventListener('change', () => {
+      document.getElementById('previewCategory').textContent =
+        category.value || 'Your category will appear here.';
     });
-  });
 
-  updatePreview();
-</script>
+    description.addEventListener('input', () => {
+      document.getElementById('previewDescription').textContent =
+        description.value || 'Your description will appear here.';
+    });
 
+    price.addEventListener('input', () => {
+      document.getElementById('previewPrice').textContent =
+        price.value ? 'Estimated price: $' + price.value : '';
+    });
+
+    document.querySelectorAll('input[name="type"]').forEach(input => {
+      input.addEventListener('change', () => {
+        document.getElementById('previewType').textContent =
+          'Wish type: ' + input.value;
+      });
+    });
+
+    document.getElementById('wishForm').addEventListener('submit', event => {
+      event.preventDefault();
+      alert('Your preview is ready! This is a demo. Your wish has not been published or saved.');
+    });
+  </script>
 </body>
 </html>
