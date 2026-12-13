@@ -4,143 +4,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Wish Well connects people who want to give with people who have wishes to fulfill.">
-  <title>Wish Well — Make a Wish. Make It Happen.</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
+  <title>WISH WELL | Give a Little. Change a Lot.</title>
+  <meta name="description" content="WISH WELL is a place to share wishes, discover ideas, and explore ways to give.">
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     :root {
-      --black: #101010;
-      --dark: #191919;
+      --black: #111111;
       --white: #ffffff;
-      --cream: #f7f6f2;
       --gray: #777777;
+      --light: #f5f5f3;
       --border: #e8e8e8;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
-      font-family: 'DM Sans', sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       color: var(--black);
       background: var(--white);
+      line-height: 1.6;
     }
 
     a {
-      text-decoration: none;
       color: inherit;
+      text-decoration: none;
     }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .container {
-      width: min(1160px, 90%);
-      margin: auto;
-    }
-
-    /* NAVIGATION */
 
     header {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .navbar {
-      min-height: 78px;
+      width: 100%;
+      padding: 22px 6%;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 25px;
+      justify-content: space-between;
+      gap: 22px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
     }
 
     .logo {
       font-size: 25px;
-      font-weight: 700;
+      font-weight: 900;
       letter-spacing: 3px;
     }
 
-    .logo span {
-      font-family: 'Playfair Display', serif;
-      font-weight: 500;
-    }
-
-    .navlinks {
+    nav {
       display: flex;
-      align-items: center;
-      gap: 30px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .navlinks a:hover {
-      color: var(--gray);
-    }
-
-    .nav-actions {
-      display: flex;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 17px;
       align-items: center;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 13px 22px;
-      border-radius: 4px;
-      font-size: 13px;
+    nav a {
+      font-size: 12px;
       font-weight: 700;
-      border: 1px solid var(--black);
-      transition: .2s;
+      color: #555;
+      transition: color .2s;
     }
 
-    .btn-dark {
-      background: var(--black);
-      color: white;
+    nav a:hover,
+    nav a.active {
+      color: #000;
+      text-decoration: underline;
+      text-underline-offset: 5px;
     }
-
-    .btn-dark:hover {
-      background: #383838;
-    }
-
-    .btn-light {
-      background: white;
-      color: var(--black);
-    }
-
-    .btn-light:hover {
-      background: #eeeeee;
-    }
-
-    .menu-toggle {
-      display: none;
-      border: 0;
-      background: none;
-      font-size: 25px;
-    }
-
-    /* HERO */
 
     .hero {
-      background: var(--cream);
-      padding: 100px 0 95px;
+      min-height: 590px;
+      padding: 100px 8%;
+      background: var(--light);
+      display: flex;
+      align-items: center;
     }
 
     .hero-content {
@@ -148,273 +84,240 @@
     }
 
     .eyebrow {
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 800;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--gray);
-      margin-bottom: 23px;
+      margin-bottom: 22px;
     }
 
-    h1, h2, h3 {
-      font-family: 'Playfair Display', serif;
-    }
-
-    .hero h1 {
-      font-size: clamp(42px, 7vw, 76px);
-      line-height: 1.12;
-      font-weight: 500;
-      letter-spacing: -2px;
-      margin-bottom: 25px;
+    h1 {
+      font-size: clamp(48px, 8vw, 88px);
+      line-height: .98;
+      letter-spacing: -5px;
+      margin-bottom: 27px;
     }
 
     .hero p {
-      max-width: 580px;
-      color: #666;
-      font-size: 16px;
-      line-height: 1.9;
+      max-width: 560px;
+      color: #555;
+      font-size: 18px;
       margin-bottom: 32px;
     }
 
-    .hero-buttons {
+    .buttons {
       display: flex;
-      gap: 13px;
       flex-wrap: wrap;
+      gap: 13px;
     }
 
-    /* INTRO */
-
-    .intro {
-      padding: 90px 0;
-      text-align: center;
-    }
-
-    .section-title {
-      font-size: clamp(32px, 4vw, 45px);
-      font-weight: 500;
-      margin-bottom: 17px;
-    }
-
-    .section-description {
-      color: var(--gray);
-      max-width: 620px;
-      margin: auto;
-      line-height: 1.8;
-      font-size: 14px;
-    }
-
-    /* FEATURE CARDS */
-
-    .features {
-      padding: 0 0 100px;
-    }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      margin-top: 45px;
-    }
-
-    .feature-card {
-      background: var(--cream);
-      padding: 35px 28px;
-      min-height: 225px;
+    .button {
+      display: inline-block;
+      padding: 15px 25px;
+      background: var(--black);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 800;
+      border: 1px solid var(--black);
       transition: .2s;
     }
 
-    .feature-card:hover {
-      transform: translateY(-4px);
+    .button:hover {
+      background: transparent;
+      color: var(--black);
     }
 
-    .feature-icon {
-      font-size: 27px;
-      margin-bottom: 25px;
+    .button.light {
+      background: transparent;
+      color: var(--black);
     }
 
-    .feature-card h3 {
-      font-size: 23px;
-      margin-bottom: 12px;
-      font-weight: 500;
-    }
-
-    .feature-card p {
-      font-size: 13px;
-      color: var(--gray);
-      line-height: 1.8;
-    }
-
-    /* HOW IT WORKS */
-
-    .how {
+    .button.light:hover {
       background: var(--black);
-      color: white;
-      padding: 95px 0;
+      color: var(--white);
     }
 
-    .how .eyebrow {
-      color: #aaa;
+    section {
+      padding: 85px 8%;
     }
 
-    .how .section-description {
-      color: #aaa;
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -2px;
+      margin-bottom: 15px;
+    }
+
+    .section-heading p {
+      color: var(--gray);
     }
 
     .steps {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 35px;
-      margin-top: 55px;
+      gap: 25px;
+    }
+
+    .step {
+      padding: 30px;
+      border: 1px solid var(--border);
+      min-height: 220px;
     }
 
     .step-number {
       font-size: 13px;
-      color: #aaa;
+      font-weight: 800;
+      color: var(--gray);
       letter-spacing: 2px;
-      margin-bottom: 22px;
     }
 
     .step h3 {
-      font-size: 25px;
-      font-weight: 500;
-      margin-bottom: 13px;
+      font-size: 22px;
+      margin: 24px 0 10px;
     }
 
     .step p {
-      color: #aaa;
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    /* CTA */
-
-    .cta {
-      padding: 100px 20px;
-      text-align: center;
-      background: var(--cream);
-    }
-
-    .cta p {
-      color: var(--gray);
-      margin: 18px auto 28px;
-      max-width: 550px;
-      line-height: 1.8;
       font-size: 14px;
+      color: var(--gray);
     }
 
-    /* FOOTER */
+    .feature-section {
+      background: var(--black);
+      color: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .feature-section h2 {
+      font-size: clamp(35px, 5vw, 55px);
+      line-height: 1.08;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+    }
+
+    .feature-section p {
+      color: #c4c4c4;
+      margin-bottom: 25px;
+    }
+
+    .feature-list {
+      list-style: none;
+    }
+
+    .feature-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid #444;
+      font-weight: 700;
+    }
+
+    .feature-list li::before {
+      content: "— ";
+      color: #aaa;
+    }
+
+    .safety {
+      background: var(--light);
+      text-align: center;
+    }
+
+    .safety-inner {
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .safety h2 {
+      font-size: 38px;
+      letter-spacing: -1px;
+      margin-bottom: 15px;
+    }
+
+    .safety p {
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    .demo-notice {
+      max-width: 1000px;
+      margin: 35px auto;
+      padding: 17px 20px;
+      background: #f5f5f5;
+      border: 1px solid var(--border);
+      color: #555;
+      font-size: 13px;
+      text-align: center;
+    }
 
     footer {
-      background: var(--black);
+      background: #111;
       color: white;
-      padding: 55px 0 25px;
+      padding: 45px 8%;
     }
 
     .footer-top {
       display: flex;
       justify-content: space-between;
-      gap: 40px;
       flex-wrap: wrap;
-      padding-bottom: 45px;
+      gap: 25px;
+      margin-bottom: 30px;
     }
 
-    .footer-brand p {
-      color: #aaa;
-      font-size: 13px;
-      margin-top: 15px;
-      line-height: 1.8;
-      max-width: 270px;
-    }
-
-    .footer-links h4 {
-      font-size: 12px;
-      letter-spacing: 2px;
-      margin-bottom: 18px;
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 17px;
     }
 
     .footer-links a {
-      display: block;
+      color: #ccc;
       font-size: 12px;
-      color: #aaa;
-      margin-bottom: 12px;
     }
 
-    .footer-links a:hover {
-      color: white;
-    }
-
-    .copyright {
-      border-top: 1px solid #333;
-      padding-top: 22px;
-      font-size: 11px;
+    footer p {
       color: #888;
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
+      font-size: 12px;
     }
-
-    /* MOBILE */
 
     @media (max-width: 850px) {
-      .navlinks {
-        gap: 14px;
-        font-size: 11px;
+      header {
+        justify-content: center;
       }
 
-      .feature-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 650px) {
-      .navbar {
-        min-height: 70px;
+      nav {
+        justify-content: center;
       }
 
-      .menu-toggle {
-        display: block;
-      }
-
-      .navlinks {
-        display: none;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        width: 100%;
-        background: white;
-        padding: 25px 5%;
-        border-bottom: 1px solid var(--border);
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 22px;
-      }
-
-      .navlinks.open {
-        display: flex;
-      }
-
-      .nav-actions .btn {
-        padding: 10px 13px;
-        font-size: 11px;
-      }
-
-      .hero {
-        padding: 75px 0;
-      }
-
-      .feature-grid,
       .steps {
         grid-template-columns: 1fr;
       }
 
-      .intro,
-      .cta {
-        padding: 70px 0;
+      .feature-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        min-height: 500px;
+        padding: 75px 7%;
       }
 
-      .how {
-        padding: 75px 0;
+      h1 {
+        letter-spacing: -3px;
+      }
+
+      section {
+        padding: 65px 7%;
+      }
+
+      .footer-top {
+        flex-direction: column;
       }
     }
   </style>
@@ -422,249 +325,155 @@
 
 <body>
 
-  <!-- NAVIGATION -->
-
   <header>
-    <div class="container navbar">
+    <a class="logo" href="index.html">WISH WELL.</a>
 
-      <a href="index.html" class="logo">
-        WISH <span>WELL.</span>
-      </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
-        ☰
-      </button>
-
-      <nav class="navlinks" id="navLinks">
-        <a href="index.html">Home</a>
-        <a href="explore.html">Explore Wishes</a>
-        <a href="how-it-works.html">How It Works</a>
-        <a href="safety.html">Safety</a>
-      </nav>
-
-      <div class="nav-actions">
-        <a href="account.html" class="btn btn-light">Log In</a>
-        <a href="post-wish.html" class="btn btn-dark">Post a Wish</a>
-      </div>
-
-    </div>
+    <nav>
+      <a class="active" href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="post-wish.html">Post a Wish</a>
+      <a href="give.html">Give a Gift</a>
+      <a href="my-wishes.html">My Wishes</a>
+      <a href="account.html">My Account</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="safety.html">Safety</a>
+    </nav>
   </header>
 
   <main>
 
-    <!-- HERO -->
-
     <section class="hero">
-      <div class="container">
-        <div class="hero-content">
+      <div class="hero-content">
+        <div class="eyebrow">A little kindness goes a long way</div>
 
-          <div class="eyebrow">A COMMUNITY BUILT ON GENEROSITY</div>
-
-          <h1>Something you've wished for could be closer than you think.</h1>
-
-          <p>
-            Wish Well brings people together through the power of giving.
-            Share something you've always wanted, discover someone else's
-            wish, and make a little difference in someone's life.
-          </p>
-
-          <div class="hero-buttons">
-            <a href="explore.html" class="btn btn-dark">Explore Wishes →</a>
-            <a href="post-wish.html" class="btn btn-light">Share Your Wish</a>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- INTRODUCTION -->
-
-    <section class="intro">
-      <div class="container">
-
-        <div class="eyebrow">WELCOME TO WISH WELL</div>
-
-        <h2 class="section-title">A little kindness goes a long way.</h2>
-
-        <p class="section-description">
-          Sometimes the smallest gesture can mean the world to someone.
-          Wish Well creates a place where people can share their wishes
-          and others can help make them happen.
-        </p>
-
-      </div>
-    </section>
-
-    <!-- FEATURES -->
-
-    <section class="features">
-      <div class="container">
-
-        <div class="feature-grid">
-
-          <article class="feature-card">
-            <div class="feature-icon">♡</div>
-            <h3>Share a Wish</h3>
-            <p>
-              Have something you've always wanted? Share your wish
-              with the community and let someone discover it.
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon">◇</div>
-            <h3>Discover Wishes</h3>
-            <p>
-              Browse wishes from people around the world and find
-              something you would love to help make happen.
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon">✧</div>
-            <h3>Give Something Back</h3>
-            <p>
-              Help someone receive something they need or something
-              they've been dreaming about.
-            </p>
-          </article>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- HOW IT WORKS -->
-
-    <section class="how">
-      <div class="container">
-
-        <div class="eyebrow">SIMPLE. MEANINGFUL. HUMAN.</div>
-
-        <h2 class="section-title">How Wish Well works.</h2>
-
-        <p class="section-description">
-          Making a difference doesn't have to be complicated.
-          It starts with three simple steps.
-        </p>
-
-        <div class="steps">
-
-          <article class="step">
-            <div class="step-number">01 — SHARE</div>
-            <h3>Post a wish.</h3>
-            <p>
-              Tell the community about something you would love
-              to have or something you genuinely need.
-            </p>
-          </article>
-
-          <article class="step">
-            <div class="step-number">02 — DISCOVER</div>
-            <h3>Find a wish.</h3>
-            <p>
-              Explore wishes from other people and find an opportunity
-              to make someone's day.
-            </p>
-          </article>
-
-          <article class="step">
-            <div class="step-number">03 — MAKE IT HAPPEN</div>
-            <h3>Give a gift.</h3>
-            <p>
-              Choose to help fulfill a wish and make a positive
-              difference in someone's life.
-            </p>
-          </article>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- CALL TO ACTION -->
-
-    <section class="cta">
-      <div class="container">
-
-        <div class="eyebrow">YOUR NEXT GOOD TURN STARTS HERE</div>
-
-        <h2 class="section-title">What if you could make someone's day?</h2>
+        <h1>MAKE A WISH.<br>SPREAD KINDNESS.</h1>
 
         <p>
-          Whether you have a wish of your own or want to help someone
-          else, there's a place for you here.
+          Everyone has something they wish for. WISH WELL is a place
+          to share those wishes, discover what matters to others,
+          and find inspiration to make a difference.
         </p>
 
-        <a href="explore.html" class="btn btn-dark">Discover Wish Well →</a>
+        <div class="buttons">
+          <a class="button" href="explore.html">EXPLORE WISHES</a>
+          <a class="button light" href="post-wish.html">SHARE A WISH</a>
+        </div>
+      </div>
+    </section>
 
+    <div class="demo-notice">
+      WISH WELL is currently a demonstration website. Sample wishes are examples only.
+      Nothing is published, saved, paid for, or delivered.
+    </div>
+
+    <section>
+      <div class="section-heading">
+        <div class="eyebrow">How it works</div>
+        <h2>Small actions. Big meaning.</h2>
+        <p>
+          WISH WELL is built around three simple ideas:
+          sharing, discovering, and giving.
+        </p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">01 / SHARE</div>
+          <h3>Post a wish</h3>
+          <p>
+            Share something you need or want and explain why it matters to you.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">02 / DISCOVER</div>
+          <h3>Explore wishes</h3>
+          <p>
+            Discover example wishes and learn about the different things people value.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">03 / GIVE</div>
+          <h3>Spread kindness</h3>
+          <p>
+            Find inspiration to help others through thoughtful acts of kindness.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-section">
+      <div>
+        <div class="eyebrow">A place for everyone</div>
+        <h2>Every wish has a story.</h2>
+        <p>
+          Some wishes are big. Some are small. Some are things people need,
+          while others are things that would simply make their day.
+          Every wish deserves to be treated with respect.
+        </p>
+        <a class="button light" href="how-it-works.html">LEARN HOW IT WORKS</a>
+      </div>
+
+      <ul class="feature-list">
+        <li>Share needs and wants</li>
+        <li>Discover different wishes</li>
+        <li>Find inspiration to give</li>
+        <li>Learn about safe and thoughtful giving</li>
+      </ul>
+    </section>
+
+    <section class="safety">
+      <div class="safety-inner">
+        <div class="eyebrow">Kindness comes with care</div>
+        <h2>Safety always matters.</h2>
+        <p>
+          Protecting personal information is important.
+          Never share your address, phone number, passwords,
+          or private information with strangers. Any real-world
+          gift exchanges should involve a trusted adult.
+        </p>
+        <a class="button" href="safety.html">READ OUR SAFETY GUIDE</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <div class="eyebrow">Get started</div>
+        <h2>Kindness starts somewhere.</h2>
+        <p>
+          Explore the website and see what WISH WELL is all about.
+        </p>
+      </div>
+
+      <div class="buttons">
+        <a class="button" href="explore.html">EXPLORE</a>
+        <a class="button light" href="give.html">HOW TO GIVE</a>
+        <a class="button light" href="account.html">MY ACCOUNT</a>
       </div>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
-
   <footer>
-    <div class="container">
+    <div class="footer-top">
+      <div class="logo">WISH WELL.</div>
 
-      <div class="footer-top">
-
-        <div class="footer-brand">
-          <a href="index.html" class="logo">WISH <span>WELL.</span></a>
-          <p>
-            Bringing people together through generosity,
-            kindness, and the power of making wishes come true.
-          </p>
-        </div>
-
-        <div class="footer-links">
-          <h4>EXPLORE</h4>
-          <a href="explore.html">Browse Wishes</a>
-          <a href="post-wish.html">Post a Wish</a>
-          <a href="how-it-works.html">How It Works</a>
-        </div>
-
-        <div class="footer-links">
-          <h4>YOUR ACCOUNT</h4>
-          <a href="account.html">Log In</a>
-          <a href="my-wishes.html">My Wishes</a>
-        </div>
-
-        <div class="footer-links">
-          <h4>INFORMATION</h4>
-          <a href="safety.html">Safety</a>
-          <a href="index.html#about">About Us</a>
-        </div>
-
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="post-wish.html">Post a Wish</a>
+        <a href="give.html">Give a Gift</a>
+        <a href="my-wishes.html">My Wishes</a>
+        <a href="account.html">My Account</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="safety.html">Safety</a>
       </div>
-
-      <div class="copyright">
-        <span>© 2026 WISH WELL. All rights reserved.</span>
-        <span>Made with the spirit of giving.</span>
-      </div>
-
     </div>
+
+    <p>© 2026 WISH WELL. Made to spread kindness.</p>
+    <p>Demonstration website only. No real wishes, accounts, payments, or exchanges are processed.</p>
   </footer>
-
-  <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-
-    menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', isOpen);
-      menuToggle.textContent = isOpen ? '✕' : '☰';
-    });
-
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.textContent = '☰';
-      });
-    });
-  </script>
 
 </body>
 </html>
