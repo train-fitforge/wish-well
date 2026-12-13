@@ -1,0 +1,776 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Share a wish with the Wish Well community.">
+  <title>Post a Wish | Wish Well</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #101010;
+      --white: #ffffff;
+      --cream: #f7f6f2;
+      --gray: #777777;
+      --border: #e8e8e8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--black);
+      background: white;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      min-height: 78px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .logo span {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .navlinks a:hover {
+      color: var(--gray);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 20px;
+      border: 1px solid var(--black);
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-dark {
+      background: var(--black);
+      color: white;
+    }
+
+    .btn-light {
+      background: white;
+      color: var(--black);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 25px;
+    }
+
+    .hero {
+      background: var(--cream);
+      padding: 65px 0;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      font-weight: 700;
+      color: var(--gray);
+      margin-bottom: 17px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+    }
+
+    h1 {
+      font-size: clamp(40px, 6vw, 58px);
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: var(--gray);
+      line-height: 1.8;
+      font-size: 14px;
+      max-width: 580px;
+    }
+
+    .main-section {
+      padding: 65px 0 100px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(260px, .8fr);
+      gap: 45px;
+      align-items: start;
+    }
+
+    .form-card {
+      border: 1px solid var(--border);
+      padding: 35px;
+      border-radius: 5px;
+    }
+
+    .form-card h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .form-intro {
+      color: var(--gray);
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 23px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+
+    .optional {
+      color: var(--gray);
+      font-weight: 400;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #dedede;
+      padding: 14px;
+      border-radius: 4px;
+      background: white;
+      outline: none;
+      font-size: 13px;
+      color: var(--black);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--black);
+    }
+
+    textarea {
+      min-height: 125px;
+      resize: vertical;
+      line-height: 1.7;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--gray);
+      margin-top: 7px;
+      line-height: 1.6;
+    }
+
+    .type-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .type-option {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .type-option:has(input:checked) {
+      border-color: var(--black);
+      background: var(--cream);
+    }
+
+    .type-option input {
+      width: auto;
+      accent-color: var(--black);
+    }
+
+    .submit-button {
+      width: 100%;
+      padding: 16px;
+      background: var(--black);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .submit-button:hover {
+      background: #383838;
+    }
+
+    .preview-card {
+      background: var(--cream);
+      padding: 28px;
+      border-radius: 5px;
+      position: sticky;
+      top: 110px;
+    }
+
+    .preview-card h2 {
+      font-size: 25px;
+      margin-bottom: 22px;
+    }
+
+    .preview-image {
+      height: 170px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 55px;
+      margin-bottom: 20px;
+    }
+
+    .preview-category {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .preview-title {
+      font-size: 24px;
+      margin-bottom: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .preview-description {
+      font-size: 12px;
+      color: var(--gray);
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .preview-price {
+      border-top: 1px solid #ddd;
+      margin-top: 20px;
+      padding-top: 18px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .preview-label {
+      font-size: 11px;
+      color: var(--gray);
+      font-weight: 400;
+      margin-top: 5px;
+    }
+
+    .notice {
+      background: #f3f3f3;
+      padding: 18px;
+      border-left: 3px solid var(--black);
+      font-size: 11px;
+      line-height: 1.8;
+      color: #666;
+      margin-top: 25px;
+    }
+
+    .message {
+      display: none;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 4px;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    footer {
+      background: var(--black);
+      color: white;
+      padding: 45px 0 25px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+      padding-bottom: 30px;
+    }
+
+    .footer-links h4 {
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    .footer-links a {
+      display: block;
+      font-size: 12px;
+      color: #aaa;
+      margin-bottom: 12px;
+    }
+
+    .copyright {
+      border-top: 1px solid #333;
+      padding-top: 20px;
+      color: #888;
+      font-size: 11px;
+    }
+
+    @media(max-width: 850px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .preview-card {
+        position: static;
+      }
+    }
+
+    @media(max-width: 650px) {
+      .navbar {
+        min-height: 70px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .navlinks {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 25px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .navlinks.open {
+        display: flex;
+      }
+
+      .nav-actions .btn {
+        padding: 9px 11px;
+        font-size: 10px;
+      }
+
+      .form-card {
+        padding: 22px;
+      }
+
+      .type-options {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+
+    <a href="index.html" class="logo">WISH <span>WELL.</span></a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+    <nav class="navlinks" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore Wishes</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="safety.html">Safety</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="account.html" class="btn btn-light">Log In</a>
+      <a href="post-wish.html" class="btn btn-dark">Post a Wish</a>
+    </div>
+
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">YOUR WISH STARTS HERE</div>
+    <h1>Share your wish.</h1>
+    <p>
+      Tell the community about something you would love to have.
+      Every wish starts with sharing your story.
+    </p>
+  </div>
+</section>
+
+<main class="main-section">
+  <div class="container">
+
+    <div class="layout">
+
+      <section class="form-card">
+
+        <h2>Create your wish</h2>
+        <p class="form-intro">
+          Give your wish a title, choose a category, and explain
+          why it would mean something to you.
+        </p>
+
+        <form id="wishForm">
+
+          <div class="form-group">
+            <label>What would you like? *</label>
+            <input
+              type="text"
+              id="wishTitle"
+              maxlength="70"
+              placeholder="Example: A new basketball"
+              required
+            >
+            <p class="hint">Keep your title short and clear.</p>
+          </div>
+
+          <div class="form-group">
+            <label>Wish category *</label>
+            <select id="wishCategory" required>
+              <option value="">Choose a category</option>
+              <option>Sports</option>
+              <option>Electronics</option>
+              <option>Clothing</option>
+              <option>School</option>
+              <option>Home</option>
+              <option>Hobbies</option>
+              <option>Books</option>
+              <option>Essentials</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Is this a need or a want? *</label>
+
+            <div class="type-options">
+              <label class="type-option">
+                <input type="radio" name="wishType" value="Need" required>
+                A need
+              </label>
+
+              <label class="type-option">
+                <input type="radio" name="wishType" value="Want">
+                A want
+              </label>
+            </div>
+
+            <p class="hint">
+              Both needs and wants are welcome.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label>Estimated price in USD *</label>
+            <input
+              type="number"
+              id="wishPrice"
+              min="1"
+              max="10000"
+              step="0.01"
+              placeholder="Example: 75"
+              required
+            >
+            <p class="hint">
+              Enter an estimated item price, not shipping costs.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label>Tell us about your wish *</label>
+            <textarea
+              id="wishDescription"
+              maxlength="600"
+              placeholder="Why would this item mean something to you? What would you use it for?"
+              required
+            ></textarea>
+            <p class="hint">Maximum 600 characters.</p>
+          </div>
+
+          <div class="form-group">
+            <label>Product link <span class="optional">(optional)</span></label>
+            <input
+              type="url"
+              id="wishLink"
+              placeholder="https://example.com/product"
+            >
+            <p class="hint">
+              You can share a link to the item. Only use a trusted shopping website.
+            </p>
+          </div>
+
+          <button type="submit" class="submit-button">
+            Preview My Wish →
+          </button>
+
+        </form>
+
+        <div class="message" id="demoMessage">
+          <strong>Your preview is ready!</strong>
+          <p>
+            This is a demonstration. Your wish has NOT been published
+            or sent to anyone. We'll connect accounts, secure storage,
+            and wish moderation before real submissions are accepted.
+          </p>
+        </div>
+
+        <div class="notice">
+          <strong>Privacy matters.</strong>
+          Never include your home address, phone number, school,
+          passwords, or other private information in a wish.
+          All real submissions will need to be reviewed before appearing publicly.
+        </div>
+
+      </section>
+
+      <aside class="preview-card">
+
+        <div class="eyebrow">LIVE PREVIEW</div>
+        <h2>Your wish card</h2>
+
+        <div class="preview-image" id="previewImage">♡</div>
+
+        <div class="preview-category" id="previewCategory">
+          YOUR CATEGORY
+        </div>
+
+        <h3 class="preview-title" id="previewTitle">
+          Your wish title
+        </h3>
+
+        <p class="preview-description" id="previewDescription">
+          Your description will appear here as you fill out the form.
+        </p>
+
+        <div class="preview-price">
+          <span id="previewPrice">$0.00</span>
+          <div class="preview-label">Estimated item price</div>
+        </div>
+
+      </aside>
+
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+
+    <div class="footer-top">
+
+      <div>
+        <a href="index.html" class="logo">WISH <span>WELL.</span></a>
+        <p style="color:#aaa;font-size:12px;line-height:1.8;margin-top:14px;">
+          Bringing people together through generosity and kindness.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>EXPLORE</h4>
+        <a href="explore.html">Browse Wishes</a>
+        <a href="post-wish.html">Post a Wish</a>
+        <a href="how-it-works.html">How It Works</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>ACCOUNT</h4>
+        <a href="account.html">Log In</a>
+        <a href="my-wishes.html">My Wishes</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>HELP</h4>
+        <a href="safety.html">Safety</a>
+        <a href="index.html">Home</a>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © 2026 WISH WELL. All rights reserved.
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  const titleInput = document.getElementById('wishTitle');
+  const categoryInput = document.getElementById('wishCategory');
+  const priceInput = document.getElementById('wishPrice');
+  const descriptionInput = document.getElementById('wishDescription');
+  const form = document.getElementById('wishForm');
+  const demoMessage = document.getElementById('demoMessage');
+
+  const icons = {
+    Sports: '⚽',
+    Electronics: '💻',
+    Clothing: '👟',
+    School: '🎒',
+    Home: '🏠',
+    Hobbies: '🎨',
+    Books: '📚',
+    Essentials: '♡',
+    Other: '✧'
+  };
+
+  function updatePreview() {
+    document.getElementById('previewTitle').textContent =
+      titleInput.value.trim() || 'Your wish title';
+
+    document.getElementById('previewCategory').textContent =
+      categoryInput.value || 'YOUR CATEGORY';
+
+    document.getElementById('previewImage').textContent =
+      icons[categoryInput.value] || '♡';
+
+    document.getElementById('previewDescription').textContent =
+      descriptionInput.value.trim() ||
+      'Your description will appear here as you fill out the form.';
+
+    const price = Number(priceInput.value);
+
+    document.getElementById('previewPrice').textContent =
+      price > 0 && price <= 10000
+        ? price.toLocaleString('en-US', {
+            style: 'currency',
+            currency: 'USD'
+          })
+        : '$0.00';
+  }
+
+  titleInput.addEventListener('input', updatePreview);
+  categoryInput.addEventListener('change', updatePreview);
+  priceInput.addEventListener('input', updatePreview);
+  descriptionInput.addEventListener('input', updatePreview);
+
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const price = Number(priceInput.value);
+
+    if (price < 1 || price > 10000 || !Number.isFinite(price)) {
+      alert('Please enter a price between $1 and $10,000.');
+      return;
+    }
+
+    const link = document.getElementById('wishLink').value.trim();
+
+    if (link) {
+      try {
+        const parsed = new URL(link);
+
+        if (parsed.protocol !== 'https:') {
+          alert('Please use a secure HTTPS product link.');
+          return;
+        }
+      } catch {
+        alert('Please enter a valid product link.');
+        return;
+      }
+    }
+
+    updatePreview();
+
+    demoMessage.style.display = 'block';
+    demoMessage.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
+  });
+
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  menuToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuToggle.textContent = open ? '✕' : '☰';
+    menuToggle.setAttribute('aria-expanded', open);
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.textContent = '☰';
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  updatePreview();
+</script>
+
+</body>
+</html>
