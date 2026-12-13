@@ -1,0 +1,763 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore wishes and discover ways to make someone's day with Wish Well.">
+  <title>Explore Wishes | Wish Well</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #101010;
+      --dark: #191919;
+      --white: #ffffff;
+      --cream: #f7f6f2;
+      --gray: #777777;
+      --border: #e8e8e8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--black);
+      background: white;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      min-height: 78px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .logo span {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+    }
+
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .navlinks a:hover {
+      color: var(--gray);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 20px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--black);
+    }
+
+    .btn-dark {
+      background: var(--black);
+      color: white;
+    }
+
+    .btn-light {
+      background: white;
+      color: var(--black);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 25px;
+    }
+
+    .page-hero {
+      background: var(--cream);
+      padding: 75px 0 65px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--gray);
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+    }
+
+    h1 {
+      font-size: clamp(40px, 6vw, 64px);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .page-hero p {
+      color: var(--gray);
+      max-width: 600px;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .explore-section {
+      padding: 65px 0 100px;
+    }
+
+    .search-area {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      padding: 0 16px;
+      background: white;
+      border-radius: 4px;
+    }
+
+    .search-box span {
+      color: var(--gray);
+      font-size: 18px;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      padding: 16px 12px;
+      width: 100%;
+      font-size: 13px;
+    }
+
+    .search-area select {
+      border: 1px solid var(--border);
+      background: white;
+      padding: 0 14px;
+      border-radius: 4px;
+      outline: none;
+      font-size: 13px;
+    }
+
+    .category-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 35px;
+    }
+
+    .category {
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 30px;
+      font-size: 12px;
+      color: #555;
+    }
+
+    .category.active,
+    .category:hover {
+      background: var(--black);
+      color: white;
+      border-color: var(--black);
+    }
+
+    .results-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .results-heading h2 {
+      font-size: 29px;
+    }
+
+    .results-count {
+      color: var(--gray);
+      font-size: 12px;
+    }
+
+    .wish-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .wish-card {
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+      background: white;
+      transition: .2s;
+    }
+
+    .wish-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.07);
+    }
+
+    .wish-image {
+      height: 205px;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 65px;
+    }
+
+    .wish-content {
+      padding: 22px;
+    }
+
+    .wish-category {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .wish-content h3 {
+      font-size: 23px;
+      margin-bottom: 10px;
+    }
+
+    .wish-description {
+      color: var(--gray);
+      font-size: 12px;
+      line-height: 1.7;
+      min-height: 60px;
+    }
+
+    .wish-bottom {
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wish-price {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .wish-price small {
+      display: block;
+      color: var(--gray);
+      font-size: 10px;
+      font-weight: 400;
+      margin-top: 3px;
+    }
+
+    .wish-button {
+      background: var(--black);
+      color: white;
+      padding: 10px 13px;
+      border: none;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .wish-button:hover {
+      background: #444;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 65px 20px;
+      background: var(--cream);
+      grid-column: 1 / -1;
+    }
+
+    .empty-state h3 {
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+
+    .empty-state p {
+      font-size: 13px;
+      color: var(--gray);
+    }
+
+    .note {
+      background: var(--cream);
+      padding: 25px;
+      margin-top: 45px;
+      font-size: 12px;
+      color: var(--gray);
+      line-height: 1.8;
+    }
+
+    footer {
+      background: var(--black);
+      color: white;
+      padding: 50px 0 25px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+      padding-bottom: 35px;
+    }
+
+    .footer-links h4 {
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    .footer-links a {
+      display: block;
+      color: #aaa;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .copyright {
+      border-top: 1px solid #333;
+      padding-top: 20px;
+      font-size: 11px;
+      color: #888;
+    }
+
+    @media(max-width: 850px) {
+      .wish-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .navlinks {
+        gap: 13px;
+        font-size: 11px;
+      }
+    }
+
+    @media(max-width: 650px) {
+      .navbar {
+        min-height: 70px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .navlinks {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 25px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .navlinks.open {
+        display: flex;
+      }
+
+      .nav-actions .btn {
+        padding: 9px 11px;
+        font-size: 10px;
+      }
+
+      .search-area {
+        grid-template-columns: 1fr;
+      }
+
+      .search-area select {
+        padding: 14px;
+      }
+
+      .wish-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .wish-image {
+        height: 190px;
+      }
+
+      .results-heading h2 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+
+    <a href="index.html" class="logo">WISH <span>WELL.</span></a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+    <nav class="navlinks" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore Wishes</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="safety.html">Safety</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="account.html" class="btn btn-light">Log In</a>
+      <a href="post-wish.html" class="btn btn-dark">Post a Wish</a>
+    </div>
+
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="eyebrow">DISCOVER SOMETHING MEANINGFUL</div>
+    <h1>Explore wishes.</h1>
+    <p>
+      Every wish has a story. Discover things people are hoping for
+      and find an opportunity to make someone's day.
+    </p>
+  </div>
+</section>
+
+<main class="explore-section">
+  <div class="container">
+
+    <div class="search-area">
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search wishes, items, or keywords..."
+        >
+      </div>
+
+      <select id="sortSelect" aria-label="Sort wishes">
+        <option value="default">Sort: Featured</option>
+        <option value="low">Price: Low to high</option>
+        <option value="high">Price: High to low</option>
+      </select>
+    </div>
+
+    <div class="category-list">
+      <button class="category active" data-category="All">All Wishes</button>
+      <button class="category" data-category="Sports">Sports</button>
+      <button class="category" data-category="Electronics">Electronics</button>
+      <button class="category" data-category="Clothing">Clothing</button>
+      <button class="category" data-category="School">School</button>
+      <button class="category" data-category="Home">Home</button>
+      <button class="category" data-category="Hobbies">Hobbies</button>
+      <button class="category" data-category="Other">Other</button>
+    </div>
+
+    <div class="results-heading">
+      <h2>Discover wishes</h2>
+      <span class="results-count" id="resultsCount">6 sample wishes</span>
+    </div>
+
+    <div class="wish-grid" id="wishGrid">
+
+      <article class="wish-card" data-category="Sports" data-price="85">
+        <div class="wish-image">⚾</div>
+        <div class="wish-content">
+          <div class="wish-category">Sports</div>
+          <h3>Softball Glove</h3>
+          <p class="wish-description">
+            A new glove would help me practice and improve my game.
+          </p>
+          <div class="wish-bottom">
+            <div class="wish-price">$85<small>Estimated price</small></div>
+            <button class="wish-button" onclick="showDemoMessage()">View Wish →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="wish-card" data-category="Electronics" data-price="250">
+        <div class="wish-image">💻</div>
+        <div class="wish-content">
+          <div class="wish-category">Electronics</div>
+          <h3>Laptop for School</h3>
+          <p class="wish-description">
+            Having my own laptop would make schoolwork and learning easier.
+          </p>
+          <div class="wish-bottom">
+            <div class="wish-price">$250<small>Estimated price</small></div>
+            <button class="wish-button" onclick="showDemoMessage()">View Wish →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="wish-card" data-category="Clothing" data-price="65">
+        <div class="wish-image">👟</div>
+        <div class="wish-content">
+          <div class="wish-category">Clothing</div>
+          <h3>New Everyday Shoes</h3>
+          <p class="wish-description">
+            A comfortable pair of shoes for everyday activities.
+          </p>
+          <div class="wish-bottom">
+            <div class="wish-price">$65<small>Estimated price</small></div>
+            <button class="wish-button" onclick="showDemoMessage()">View Wish →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="wish-card" data-category="School" data-price="45">
+        <div class="wish-image">🎒</div>
+        <div class="wish-content">
+          <div class="wish-category">School</div>
+          <h3>School Backpack</h3>
+          <p class="wish-description">
+            A sturdy backpack to carry books and school supplies.
+          </p>
+          <div class="wish-bottom">
+            <div class="wish-price">$45<small>Estimated price</small></div>
+            <button class="wish-button" onclick="showDemoMessage()">View Wish →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="wish-card" data-category="Home" data-price="120">
+        <div class="wish-image">🪑</div>
+        <div class="wish-content">
+          <div class="wish-category">Home</div>
+          <h3>Study Desk</h3>
+          <p class="wish-description">
+            A quiet place to work on homework, projects, and creative ideas.
+          </p>
+          <div class="wish-bottom">
+            <div class="wish-price">$120<small>Estimated price</small></div>
+            <button class="wish-button" onclick="showDemoMessage()">View Wish →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="wish-card" data-category="Hobbies" data-price="35">
+        <div class="wish-image">🎨</div>
+        <div class="wish-content">
+          <div class="wish-category">Hobbies</div>
+          <h3>Art Supplies</h3>
+          <p class="wish-description">
+            A collection of art supplies to explore drawing and painting.
+          </p>
+          <div class="wish-bottom">
+            <div class="wish-price">$35<small>Estimated price</small></div>
+            <button class="wish-button" onclick="showDemoMessage()">View Wish →</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="empty-state" id="emptyState">
+        <h3>No wishes found.</h3>
+        <p>Try another search or choose a different category.</p>
+      </div>
+
+    </div>
+
+    <div class="note">
+      <strong>About these wishes:</strong>
+      The items currently shown are examples to demonstrate the website.
+      They are not real requests from users. Real wishes will appear here
+      once accounts, wish submissions, and moderation are connected.
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+
+    <div class="footer-content">
+
+      <div>
+        <a href="index.html" class="logo">WISH <span>WELL.</span></a>
+        <p style="color:#aaa;font-size:12px;line-height:1.8;margin-top:15px;max-width:260px;">
+          Bringing people together through generosity and kindness.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>EXPLORE</h4>
+        <a href="explore.html">Browse Wishes</a>
+        <a href="post-wish.html">Post a Wish</a>
+        <a href="how-it-works.html">How It Works</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>ACCOUNT</h4>
+        <a href="account.html">Log In</a>
+        <a href="my-wishes.html">My Wishes</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>HELP</h4>
+        <a href="safety.html">Safety</a>
+        <a href="index.html">Home</a>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © 2026 WISH WELL. All rights reserved.
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  const searchInput = document.getElementById('searchInput');
+  const sortSelect = document.getElementById('sortSelect');
+  const wishGrid = document.getElementById('wishGrid');
+  const emptyState = document.getElementById('emptyState');
+  const resultsCount = document.getElementById('resultsCount');
+  const categoryButtons = document.querySelectorAll('.category');
+
+  let selectedCategory = 'All';
+
+  function filterWishes() {
+    const search = searchInput.value.toLowerCase();
+    const cards = Array.from(wishGrid.querySelectorAll('.wish-card'));
+
+    cards.forEach(card => {
+      const text = card.innerText.toLowerCase();
+      const category = card.dataset.category;
+
+      const matchesSearch = text.includes(search);
+      const matchesCategory =
+        selectedCategory === 'All' || category === selectedCategory;
+
+      card.style.display =
+        matchesSearch && matchesCategory ? '' : 'none';
+    });
+
+    const visibleCards = cards.filter(card => card.style.display !== 'none');
+
+    if (sortSelect.value !== 'default') {
+      visibleCards.sort((a, b) => {
+        const priceA = Number(a.dataset.price);
+        const priceB = Number(b.dataset.price);
+
+        return sortSelect.value === 'low'
+          ? priceA - priceB
+          : priceB - priceA;
+      });
+
+      visibleCards.forEach(card => wishGrid.insertBefore(card, emptyState));
+    }
+
+    resultsCount.textContent =
+      visibleCards.length + (visibleCards.length === 1 ? ' wish' : ' wishes');
+
+    emptyState.style.display =
+      visibleCards.length === 0 ? 'block' : 'none';
+  }
+
+  searchInput.addEventListener('input', filterWishes);
+  sortSelect.addEventListener('change', filterWishes);
+
+  categoryButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      categoryButtons.forEach(item => item.classList.remove('active'));
+
+      button.classList.add('active');
+      selectedCategory = button.dataset.category;
+
+      filterWishes();
+    });
+  });
+
+  function showDemoMessage() {
+    alert('These are sample wishes. Real wish details and gift options will be available once we build the accounts and database.');
+  }
+
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  menuToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuToggle.textContent = open ? '✕' : '☰';
+    menuToggle.setAttribute('aria-expanded', open);
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.textContent = '☰';
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  filterWishes();
+</script>
+
+</body>
+</html>
