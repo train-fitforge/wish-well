@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | WISH WELL</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f7f7f7;
+      color: #111;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid #ddd;
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #111;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    nav a {
+      color: #333;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 0 22px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: #666;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 55px);
+      letter-spacing: -2px;
+      margin: 12px 0;
+    }
+
+    .intro {
+      color: #666;
+      line-height: 1.6;
+      max-width: 650px;
+    }
+
+    #message {
+      margin: 25px 0;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .wish-card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      padding: 25px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      display: inline-block;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+      padding: 6px 9px;
+      margin: 0 6px 10px 0;
+      color: #555;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    h2 {
+      font-size: 23px;
+      margin: 8px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .description {
+      color: #555;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .details {
+      color: #666;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    button {
+      border: 1px solid #111;
+      padding: 12px 18px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .approve {
+      background: #111;
+      color: white;
+    }
+
+    .reject {
+      background: white;
+      color: #111;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .product-link {
+      color: #111;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .notice {
+      background: white;
+      border: 1px solid #ddd;
+      padding: 18px;
+      margin-top: 35px;
+      color: #666;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    footer {
+      border-top: 1px solid #ddd;
+      padding: 28px 6%;
+      text-align: center;
+      color: #777;
+      font-size: 12px;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">WISH WELL</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="explore.html">Explore</a>
+    <a href="post-wish.html">Post a Wish</a>
+    <a href="my-wishes.html">My Wishes</a>
+    <a href="account.html">Account</a>
+  </nav>
+</header>
+
+<main>
+  <div class="eyebrow">PRIVATE ADMIN AREA</div>
+  <h1>Review Wishes.</h1>
+  <p class="intro">
+    Review submitted wishes before they appear publicly.
+    Only authorized administrators can use this page.
+  </p>
+
+  <p id="message">Checking administrator access...</p>
+  <div id="wishList"></div>
+
+  <div class="notice">
+    <strong>Moderation reminder:</strong>
+    Only approve appropriate wishes. Reject posts containing private
+    information, unsafe requests, harassment, or suspicious links.
+    Never publish someone's address, phone number, or other private details.
+  </div>
+</main>
+
+<footer>WISH WELL — Private Administration</footer>
+
+<script>
+  const SUPABASE_URL = "https://biphestrgquvlortnobm.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_xIYvYgqDXNqayWWgKIPIrQ_kLGU-pQs";
+
+  const client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  const message = document.getElementById("message");
+  const wishList = document.getElementById("wishList");
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[character]);
+  }
+
+  async function checkAdmin() {
+    message.textContent = "Checking your account...";
+
+    const { data: userData, error: userError } =
+      await client.auth.getUser();
+
+    if (userError || !userData.user) {
+      message.textContent = "Please log in to access the admin page.";
+      return;
+    }
+
+    const { data: isAdmin, error: adminError } =
+      await client.rpc("is_wish_admin");
+
+    if (adminError) {
+      console.error(adminError);
+      message.textContent = "Could not verify admin access. Please try again.";
+      return;
+    }
+
+    if (isAdmin !== true) {
+      message.textContent = "Access denied. This account is not an administrator.";
+      return;
+    }
+
+    loadPendingWishes();
+  }
+
+  async function loadPendingWishes() {
+    message.textContent = "Loading pending wishes...";
+    wishList.innerHTML = "";
+
+    const { data, error } = await client
+      .from("wishes")
+      .select("id, title, category, wish_type, estimated_price, description, product_url, created_at")
+      .eq("status", "pending")
+      .order("created_at", { ascending: true });
+
+    if (error) {
+      console.error(error);
+      message.textContent = "Could not load pending wishes.";
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      message.textContent = "There are no wishes waiting for review.";
+      return;
+    }
+
+    message.textContent =
+      `${data.length} wish${data.length === 1 ? "" : "es"} waiting for review.`;
+
+    data.forEach(wish => {
+      const card = document.createElement("article");
+      card.className = "wish-card";
+
+      let productLink = "";
+
+      if (wish.product_url) {
+        try {
+          const url = new URL(wish.product_url);
+
+          if (url.protocol === "https:") {
+            productLink = `
+              <p>
+                <a class="product-link"
+                   href="${escapeHTML(url.href)}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                  View submitted product link
+                </a>
+              </p>
+            `;
+          }
+        } catch (error) {
+          productLink = "";
+        }
+      }
+
+      card.innerHTML = `
+        <span class="tag">${escapeHTML(wish.category)}</span>
+        <span class="tag">${escapeHTML(wish.wish_type)}</span>
+
+        <h2>${escapeHTML(wish.title)}</h2>
+
+        <p class="description">${escapeHTML(wish.description)}</p>
+
+        <p class="details">
+          Estimated price:
+          ${wish.estimated_price === null
+            ? "Not provided"
+            : "$" + Number(wish.estimated_price).toFixed(2)}
+          <br>
+          Submitted:
+          ${new Date(wish.created_at).toLocaleString()}
+        </p>
+
+        ${productLink}
+
+        <div class="actions">
+          <button class="approve">Approve</button>
+          <button class="reject">Reject</button>
+        </div>
+      `;
+
+      const buttons = card.querySelectorAll("button");
+
+      buttons[0].addEventListener("click", () => {
+        reviewWish(wish.id, "approved", card);
+      });
+
+      buttons[1].addEventListener("click", () => {
+        reviewWish(wish.id, "rejected", card);
+      });
+
+      wishList.appendChild(card);
+    });
+  }
+
+  async function reviewWish(wishId, status, card) {
+    const action = status === "approved" ? "approve" : "reject";
+
+    const confirmed = window.confirm(
+      `Are you sure you want to ${action} this wish?`
+    );
+
+    if (!confirmed) return;
+
+    const buttons = card.querySelectorAll("button");
+    buttons.forEach(button => button.disabled = true);
+
+    const { error } = await client.rpc("admin_review_wish", {
+      target_wish_id: wishId,
+      new_status: status
+    });
+
+    if (error) {
+      console.error(error);
+      alert("The wish could not be reviewed: " + error.message);
+      buttons.forEach(button => button.disabled = false);
+      return;
+    }
+
+    card.remove();
+
+    const remaining = wishList.querySelectorAll(".wish-card").length;
+
+    message.textContent = remaining === 0
+      ? "There are no wishes waiting for review."
+      : `${remaining} wish${remaining === 1 ? "" : "es"} still waiting for review.`;
+  }
+
+  checkAdmin();
+</script>
+
+</body>
+</html>
