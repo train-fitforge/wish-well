@@ -31,37 +31,18 @@
       color: white;
       text-decoration: none;
     }
-    nav {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 13px;
-    }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a { color: white; text-decoration: none; font-size: 13px; }
     nav a:hover { text-decoration: underline; }
-    main {
-      max-width: 950px;
-      margin: 55px auto;
-      padding: 0 22px;
-    }
+    main { max-width: 950px; margin: 55px auto; padding: 0 22px; }
     .eyebrow {
       font-size: 11px;
       letter-spacing: 3px;
       color: #777;
       text-transform: uppercase;
     }
-    h1 {
-      font-size: clamp(35px, 6vw, 55px);
-      margin: 12px 0;
-    }
-    .intro {
-      color: #666;
-      line-height: 1.7;
-      max-width: 600px;
-    }
+    h1 { font-size: clamp(35px, 6vw, 55px); margin: 12px 0; }
+    .intro { color: #666; line-height: 1.7; max-width: 600px; }
     .top-row {
       display: flex;
       justify-content: space-between;
@@ -80,14 +61,8 @@
       border: 1px solid #111;
       cursor: pointer;
     }
-    .button:hover {
-      background: white;
-      color: #111;
-    }
-    .wish-list {
-      display: grid;
-      gap: 16px;
-    }
+    .button:hover { background: white; color: #111; }
+    .wish-list { display: grid; gap: 16px; }
     .wish-card {
       background: white;
       border: 1px solid #e5e5e2;
@@ -100,15 +75,8 @@
       flex-wrap: wrap;
       align-items: flex-start;
     }
-    .wish-card h2 {
-      margin: 0 0 10px;
-      font-size: 21px;
-    }
-    .meta {
-      color: #777;
-      font-size: 12px;
-      line-height: 1.7;
-    }
+    .wish-card h2 { margin: 0 0 10px; font-size: 21px; }
+    .meta { color: #777; font-size: 12px; line-height: 1.7; }
     .description {
       line-height: 1.6;
       color: #444;
@@ -125,23 +93,11 @@
       text-transform: uppercase;
       letter-spacing: 1px;
     }
-    .status.approved {
-      background: #e4eee5;
-      color: #24522b;
-    }
-    .status.rejected {
-      background: #f5e6e4;
-      color: #8a3028;
-    }
-    .status.pending {
-      background: #f3eddf;
-      color: #70551c;
-    }
-    .product-link {
-      color: #111;
-      font-size: 13px;
-      font-weight: bold;
-    }
+    .status.approved { background: #e4eee5; color: #24522b; }
+    .status.rejected { background: #f5e6e4; color: #8a3028; }
+    .status.pending { background: #f3eddf; color: #70551c; }
+    .status.gifted { background: #e7e5f3; color: #443b78; }
+    .product-link { color: #111; font-size: 13px; font-weight: bold; }
     .message {
       background: white;
       border: 1px solid #e5e5e2;
@@ -150,7 +106,32 @@
       line-height: 1.7;
     }
     .error { color: #a12d24; }
-    .loading { color: #777; }
+    .success { color: #24522b; }
+    .confirm-box {
+      margin-top: 22px;
+      padding: 18px;
+      background: #f7f7f5;
+      border: 1px solid #ddd;
+    }
+    .confirm-box p {
+      color: #555;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .confirm-button {
+      background: #111;
+      color: white;
+      border: 1px solid #111;
+      padding: 13px 18px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .confirm-button:disabled {
+      background: #aaa;
+      border-color: #aaa;
+      cursor: not-allowed;
+    }
+    .claim-message { font-size: 13px; line-height: 1.6; }
     footer {
       text-align: center;
       padding: 35px 20px;
@@ -184,8 +165,8 @@
   <div class="eyebrow">Your personal collection</div>
   <h1>My Wishes</h1>
   <p class="intro">
-    Keep track of the wishes you've submitted and check their approval status.
-    Only you can see your own pending wishes.
+    Keep track of the wishes you've submitted and check their status.
+    Only you can see your own wishes.
   </p>
 
   <div class="top-row">
@@ -193,7 +174,7 @@
     <a class="button" href="post-wish.html">+ Post a Wish</a>
   </div>
 
-  <div id="message" class="message loading">Checking your account...</div>
+  <div id="message" class="message">Checking your account...</div>
   <div id="wish-list" class="wish-list"></div>
 </main>
 
@@ -228,7 +209,43 @@
     return element;
   }
 
-  function createWishCard(wish) {
+  async function confirmGift(claim, button, statusElement, card) {
+    const confirmed = window.confirm(
+      "Have you actually received this gift? Only confirm if the gift has been received."
+    );
+
+    if (!confirmed) return;
+
+    button.disabled = true;
+    button.textContent = "Confirming...";
+
+    const { error } = await client
+      .from("gift_claims")
+      .update({ status: "confirmed" })
+      .eq("id", claim.id)
+      .eq("status", "reserved");
+
+    if (error) {
+      button.disabled = false;
+      button.textContent = "Confirm Gift Received";
+      statusElement.textContent =
+        "Could not confirm the gift: " + error.message;
+      statusElement.className = "claim-message error";
+      return;
+    }
+
+    statusElement.textContent =
+      "Gift confirmed! Your wish is now marked as gifted.";
+    statusElement.className = "claim-message success";
+
+    const badge = card.querySelector(".status");
+    badge.textContent = "gifted";
+    badge.className = "status gifted";
+
+    button.remove();
+  }
+
+  function createWishCard(wish, claim) {
     const card = document.createElement("article");
     card.className = "wish-card";
 
@@ -254,9 +271,8 @@
     const status = document.createElement("span");
     const statusText = String(wish.status || "pending").toLowerCase();
     status.className = "status " +
-      (["pending", "approved", "rejected"].includes(statusText)
-        ? statusText
-        : "pending");
+      (["pending", "approved", "rejected", "gifted"].includes(statusText)
+        ? statusText : "pending");
     status.textContent = statusText;
 
     heading.appendChild(titleArea);
@@ -289,9 +305,36 @@
           link.textContent = "View product link";
           card.appendChild(link);
         }
-      } catch (error) {
-        // Ignore invalid links.
-      }
+      } catch (error) {}
+    }
+
+    if (claim && claim.status === "reserved" && wish.status === "approved") {
+      const box = document.createElement("div");
+      box.className = "confirm-box";
+
+      addText(box, "strong", "", "Someone has offered to give this wish.");
+
+      addText(
+        box,
+        "p",
+        "",
+        "Only confirm after you have actually received the gift. Involve a trusted adult in any real-world exchange."
+      );
+
+      const button = document.createElement("button");
+      button.className = "confirm-button";
+      button.textContent = "Confirm Gift Received";
+
+      const claimMessage = document.createElement("p");
+      claimMessage.className = "claim-message";
+
+      button.addEventListener("click", () => {
+        confirmGift(claim, button, claimMessage, card);
+      });
+
+      box.appendChild(button);
+      box.appendChild(claimMessage);
+      card.appendChild(box);
     }
 
     return card;
@@ -306,40 +349,65 @@
 
     if (userError || !userData.user) {
       showMessage("Please log in to see your wishes.");
-      wishCount.textContent = "Your wishes";
+
       const loginLink = document.createElement("a");
       loginLink.className = "button";
       loginLink.href = "account.html";
       loginLink.textContent = "Log In";
+
       message.appendChild(document.createTextNode(" "));
       message.appendChild(loginLink);
       return;
     }
 
-    const { data, error } = await client
+    const { data: wishes, error: wishesError } = await client
       .from("wishes")
       .select("id, title, category, wish_type, estimated_price, description, product_url, status, created_at")
       .eq("owner_id", userData.user.id)
       .order("created_at", { ascending: false });
 
-    if (error) {
-      showMessage("We couldn't load your wishes: " + error.message, true);
+    if (wishesError) {
+      showMessage("We couldn't load your wishes: " + wishesError.message, true);
       return;
     }
 
-    const wishes = data || [];
-    wishCount.textContent =
-      wishes.length + (wishes.length === 1 ? " wish submitted" : " wishes submitted");
+    const allWishes = wishes || [];
 
-    if (wishes.length === 0) {
+    wishCount.textContent = allWishes.length +
+      (allWishes.length === 1 ? " wish submitted" : " wishes submitted");
+
+    if (allWishes.length === 0) {
       showMessage("You haven't posted any wishes yet. When you submit one, it will appear here.");
       return;
     }
 
+    const wishIds = allWishes.map(wish => wish.id);
+
+    const { data: claims, error: claimsError } = await client
+      .from("gift_claims")
+      .select("id, wish_id, status")
+      .in("wish_id", wishIds)
+      .eq("status", "reserved");
+
+    if (claimsError) {
+      showMessage(
+        "Your wishes loaded, but we couldn't check gift offers: " +
+        claimsError.message,
+        true
+      );
+      return;
+    }
+
+    const claimByWish = new Map(
+      (claims || []).map(claim => [claim.wish_id, claim])
+    );
+
     message.style.display = "none";
 
-    wishes.forEach(function(wish) {
-      wishList.appendChild(createWishCard(wish));
+    allWishes.forEach(wish => {
+      wishList.appendChild(
+        createWishCard(wish, claimByWish.get(wish.id))
+      );
     });
   }
 
