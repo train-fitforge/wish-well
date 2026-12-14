@@ -10,14 +10,14 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: #f7f7f5;
-      color: #171717;
+      background: #f7f7f7;
+      color: #111;
       font-family: Arial, sans-serif;
     }
     header {
-      background: #111;
-      color: white;
-      padding: 22px 7%;
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+      padding: 20px 6%;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -25,119 +25,150 @@
       gap: 15px;
     }
     .logo {
-      color: white;
-      text-decoration: none;
-      font-size: 23px;
-      font-weight: bold;
-      letter-spacing: 4px;
-    }
-    nav { display: flex; gap: 18px; flex-wrap: wrap; }
-    nav a { color: white; text-decoration: none; font-size: 13px; }
-    nav a:hover { text-decoration: underline; }
-    main { max-width: 1100px; margin: 55px auto; padding: 0 22px; }
-    .eyebrow {
-      color: #777;
-      font-size: 11px;
+      font-size: 24px;
+      font-weight: 800;
       letter-spacing: 3px;
-      text-transform: uppercase;
+      text-decoration: none;
+      color: #111;
     }
-    h1 { font-size: clamp(38px, 6vw, 58px); margin: 12px 0; }
-    .intro { color: #666; line-height: 1.7; max-width: 650px; }
-    .filters {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 12px;
-      margin: 35px 0 25px;
-    }
-    input, select {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid #ddd;
-      background: white;
-      color: #171717;
+    nav { display: flex; flex-wrap: wrap; gap: 18px; }
+    nav a {
+      color: #333;
+      text-decoration: none;
       font-size: 14px;
     }
-    .results-heading {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      align-items: center;
-      margin-bottom: 18px;
-      color: #666;
-      font-size: 13px;
+    nav a:hover { text-decoration: underline; }
+    main {
+      max-width: 1100px;
+      margin: 55px auto;
+      padding: 0 22px;
     }
-    .wish-grid {
+    .eyebrow {
+      letter-spacing: 3px;
+      font-size: 12px;
+      color: #666;
+      font-weight: bold;
+    }
+    h1 {
+      font-size: clamp(36px, 6vw, 58px);
+      margin: 12px 0;
+      letter-spacing: -2px;
+    }
+    .intro {
+      color: #666;
+      line-height: 1.6;
+      max-width: 650px;
+    }
+    .filters {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 32px 0;
+    }
+    input, select {
+      padding: 13px;
+      border: 1px solid #ccc;
+      background: white;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    input { flex: 1; min-width: 200px; }
+    select { min-width: 160px; }
+    #message {
+      margin: 20px 0;
+      color: #555;
+      line-height: 1.5;
+    }
+    .grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
     }
     .wish-card {
       background: white;
-      border: 1px solid #e5e5e2;
-      padding: 25px;
+      border: 1px solid #e1e1e1;
+      border-radius: 8px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      min-width: 0;
+      min-height: 260px;
     }
     .tag {
       display: inline-block;
-      background: #eee;
-      color: #333;
-      padding: 7px 10px;
-      font-size: 10px;
+      font-size: 11px;
       letter-spacing: 1px;
       text-transform: uppercase;
-      margin-bottom: 15px;
-      width: fit-content;
+      border: 1px solid #ddd;
+      padding: 6px 9px;
+      border-radius: 3px;
+      margin: 0 6px 10px 0;
+      color: #555;
     }
-    .wish-card h2 { margin: 0 0 10px; font-size: 22px; overflow-wrap: anywhere; }
+    .wish-card h2 {
+      font-size: 22px;
+      margin: 8px 0;
+      overflow-wrap: anywhere;
+    }
     .description {
       color: #666;
-      line-height: 1.65;
+      line-height: 1.5;
       font-size: 14px;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
-      margin: 10px 0 20px;
     }
-    .price { font-size: 18px; font-weight: bold; margin-top: auto; padding-top: 10px; }
-    .product-link {
-      color: #111;
-      font-size: 13px;
+    .price {
       font-weight: bold;
       margin-top: 15px;
     }
-    .give-button {
-      display: block;
-      width: 100%;
+    .card-bottom {
+      margin-top: auto;
+      padding-top: 22px;
+    }
+    button, .product-link {
+      display: inline-block;
+      border: 1px solid #111;
       background: #111;
       color: white;
-      border: 1px solid #111;
-      padding: 14px;
+      padding: 12px 16px;
+      border-radius: 4px;
       font-size: 13px;
+      text-decoration: none;
       cursor: pointer;
-      margin-top: 20px;
+      font-weight: bold;
     }
-    .give-button:hover { background: white; color: #111; }
-    .give-button:disabled {
-      background: #ddd;
-      color: #555;
+    button:hover, .product-link:hover {
+      background: #333;
+    }
+    button:disabled {
+      background: #eee;
+      color: #666;
       border-color: #ddd;
       cursor: not-allowed;
     }
-    .empty {
-      background: white;
-      border: 1px solid #e5e5e2;
-      padding: 35px;
-      color: #666;
-      line-height: 1.7;
-      grid-column: 1 / -1;
+    .reserved-button {
+      background: #eee;
+      color: #555;
+      border-color: #ddd;
     }
-    .error { color: #a12d24; }
-    .success { color: #24522b; }
-    footer { text-align: center; padding: 35px 20px; color: #888; font-size: 12px; }
-    @media (max-width: 700px) {
-      .filters, .wish-grid { grid-template-columns: 1fr; }
-      header { padding: 20px; }
+    .notice {
+      background: white;
+      border: 1px solid #ddd;
+      padding: 18px;
+      margin-top: 40px;
+      color: #555;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    footer {
+      border-top: 1px solid #ddd;
+      padding: 28px 6%;
+      text-align: center;
+      color: #777;
+      font-size: 12px;
+      margin-top: 60px;
+    }
+    @media (max-width: 600px) {
+      header { padding: 18px 5%; }
       nav { gap: 12px; }
       main { margin-top: 35px; }
     }
@@ -154,186 +185,143 @@
     <a href="give.html">Give</a>
     <a href="my-wishes.html">My Wishes</a>
     <a href="account.html">Account</a>
-    <a href="how-it-works.html">How It Works</a>
-    <a href="safety.html">Safety</a>
   </nav>
 </header>
 
 <main>
-  <div class="eyebrow">Discover wishes</div>
-  <h1>Explore</h1>
+  <div class="eyebrow">DISCOVER WISHES</div>
+  <h1>Explore Wishes.</h1>
   <p class="intro">
-    Discover approved wishes and find ways to make someone's day.
+    Discover things people are hoping for. If you would like to help,
+    you can offer to give an available wish.
   </p>
 
   <div class="filters">
-    <input type="search" id="search" placeholder="Search wishes..." aria-label="Search wishes">
-    <select id="category" aria-label="Filter by category">
-      <option value="all">All categories</option>
+    <input id="search" type="search" placeholder="Search wishes...">
+    <select id="category">
+      <option value="">All categories</option>
+      <option value="Technology">Technology</option>
+      <option value="Clothing">Clothing</option>
+      <option value="Sports">Sports</option>
+      <option value="Books">Books</option>
+      <option value="Hobbies">Hobbies</option>
+      <option value="Home">Home</option>
+      <option value="Other">Other</option>
     </select>
-    <select id="sort" aria-label="Sort wishes">
+    <select id="sort">
       <option value="newest">Newest first</option>
-      <option value="low">Price: Low to high</option>
-      <option value="high">Price: High to low</option>
+      <option value="oldest">Oldest first</option>
+      <option value="low">Lowest price</option>
+      <option value="high">Highest price</option>
     </select>
   </div>
 
-  <div class="results-heading">
-    <span id="result-count">Loading wishes...</span>
-    <span>Approved wishes only</span>
-  </div>
+  <p id="message">Loading wishes...</p>
+  <div class="grid" id="wishGrid"></div>
 
-  <div id="wish-grid" class="wish-grid">
-    <div class="empty">Loading wishes...</div>
+  <div class="notice">
+    <strong>A note about giving:</strong>
+    WISH WELL is a demonstration project. Never share your home address,
+    phone number, payment information, or other private details on this site.
+    Any real gift arrangements must involve a trusted adult. An offer is not
+    proof that a gift has been delivered.
   </div>
 </main>
 
 <footer>
-  WISH WELL · A place for wishes and generosity
+  WISH WELL — A little kindness can go a long way.
 </footer>
 
 <script>
   const SUPABASE_URL = "https://biphestrgquvlortnobm.supabase.co";
   const SUPABASE_KEY = "sb_publishable_xIYvYgqDXNqayWWgKIPIrQ_kLGU-pQs";
 
-  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
 
+  const grid = document.getElementById("wishGrid");
+  const message = document.getElementById("message");
   const searchInput = document.getElementById("search");
   const categorySelect = document.getElementById("category");
   const sortSelect = document.getElementById("sort");
-  const wishGrid = document.getElementById("wish-grid");
-  const resultCount = document.getElementById("result-count");
 
-  let allWishes = [];
   let currentUser = null;
-  let myClaims = new Set();
+  let wishes = [];
+  let reservedWishIds = new Set();
+  let myClaimIds = new Set();
 
-  function addText(parent, tag, className, text) {
-    const element = document.createElement(tag);
-    if (className) element.className = className;
-    element.textContent = text;
-    parent.appendChild(element);
-    return element;
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[character]);
   }
 
-  async function reserveWish(wish, button, message) {
-    if (!currentUser) {
-      window.location.href = "account.html";
+  async function loadWishes() {
+    message.textContent = "Loading wishes...";
+    grid.innerHTML = "";
+
+    const { data: userData } = await client.auth.getUser();
+    currentUser = userData?.user || null;
+
+    const [
+      wishesResult,
+      reservedResult,
+      myClaimsResult
+    ] = await Promise.all([
+      client
+        .from("wishes")
+        .select("id, owner_id, title, category, wish_type, estimated_price, description, product_url, created_at")
+        .eq("status", "approved")
+        .order("created_at", { ascending: false }),
+
+      client
+        .from("reserved_wishes")
+        .select("wish_id"),
+
+      currentUser
+        ? client
+            .from("gift_claims")
+            .select("wish_id")
+            .eq("giver_id", currentUser.id)
+            .eq("status", "reserved")
+        : Promise.resolve({ data: [], error: null })
+    ]);
+
+    if (wishesResult.error) {
+      message.textContent = "Could not load wishes. Please refresh the page.";
+      console.error(wishesResult.error);
       return;
     }
 
-    if (wish.owner_id === currentUser.id) {
-      message.textContent = "You cannot reserve your own wish.";
+    if (reservedResult.error) {
+      message.textContent = "Could not check reserved wishes. Please refresh the page.";
+      console.error(reservedResult.error);
       return;
     }
 
-    button.disabled = true;
-    button.textContent = "Submitting offer...";
-
-    const { error } = await client
-      .from("gift_claims")
-      .insert({
-        wish_id: wish.id,
-        giver_id: currentUser.id,
-        status: "reserved"
-      });
-
-    if (error) {
-      if (error.code === "23505") {
-        button.textContent = "Already reserved";
-        message.textContent = "Someone has already reserved this wish.";
-      } else {
-        button.disabled = false;
-        button.textContent = "I Want to Give";
-        message.textContent = "Couldn't submit your offer: " + error.message;
-      }
+    if (myClaimsResult.error) {
+      message.textContent = "Could not load your gift offers. Please refresh the page.";
+      console.error(myClaimsResult.error);
       return;
     }
 
-    myClaims.add(wish.id);
-    button.textContent = "Offer Submitted";
-    button.disabled = true;
-    message.textContent =
-      "Your offer is recorded. The wish owner must confirm receiving the gift before the wish is removed from Explore.";
-    message.className = "offer-message success";
-  }
+    wishes = wishesResult.data || [];
 
-  function createWishCard(wish) {
-    const card = document.createElement("article");
-    card.className = "wish-card";
+    reservedWishIds = new Set(
+      (reservedResult.data || []).map(item => item.wish_id)
+    );
 
-    addText(card, "span", "tag",
-      (wish.wish_type || "Wish") + " · " + (wish.category || "Other"));
+    myClaimIds = new Set(
+      (myClaimsResult.data || []).map(item => item.wish_id)
+    );
 
-    addText(card, "h2", "", wish.title || "Untitled wish");
-
-    if (wish.description) {
-      addText(card, "p", "description", wish.description);
-    }
-
-    if (wish.estimated_price !== null &&
-        wish.estimated_price !== undefined) {
-      addText(card, "div", "price",
-        "Estimated price: $" + Number(wish.estimated_price).toFixed(2));
-    }
-
-    if (wish.product_url) {
-      try {
-        const url = new URL(wish.product_url);
-        if (url.protocol === "https:") {
-          const link = document.createElement("a");
-          link.className = "product-link";
-          link.href = url.href;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = "View product link";
-          card.appendChild(link);
-        }
-      } catch (error) {}
-    }
-
-    const button = document.createElement("button");
-    button.className = "give-button";
-
-    const message = document.createElement("p");
-    message.className = "offer-message";
-    message.style.fontSize = "13px";
-    message.style.lineHeight = "1.6";
-
-    if (wish.owner_id === currentUser?.id) {
-      button.textContent = "Your Wish";
-      button.disabled = true;
-    } else if (myClaims.has(wish.id)) {
-      button.textContent = "Offer Submitted";
-      button.disabled = true;
-      message.textContent = "You have already offered to give this wish.";
-    } else if (!currentUser) {
-      button.textContent = "Log In to Offer a Gift";
-    } else {
-      button.textContent = "I Want to Give";
-    }
-
-    button.addEventListener("click", () => {
-      reserveWish(wish, button, message);
-    });
-
-    card.appendChild(button);
-    card.appendChild(message);
-
-    return card;
-  }
-
-  function updateCategories() {
-    const categories = [...new Set(
-      allWishes.map(wish => wish.category).filter(Boolean)
-    )].sort();
-
-    categories.forEach(category => {
-      const option = document.createElement("option");
-      option.value = category;
-      option.textContent = category;
-      categorySelect.appendChild(option);
-    });
+    renderWishes();
   }
 
   function renderWishes() {
@@ -341,81 +329,170 @@
     const category = categorySelect.value;
     const sort = sortSelect.value;
 
-    let filtered = allWishes.filter(wish => {
-      const searchableText = [
-        wish.title,
-        wish.description,
-        wish.category,
-        wish.wish_type
-      ].join(" ").toLowerCase();
+    let filtered = wishes.filter(wish => {
+      const matchesSearch =
+        wish.title.toLowerCase().includes(search) ||
+        (wish.description || "").toLowerCase().includes(search) ||
+        (wish.category || "").toLowerCase().includes(search);
 
-      return searchableText.includes(search) &&
-        (category === "all" || wish.category === category);
+      const matchesCategory =
+        !category || wish.category === category;
+
+      return matchesSearch && matchesCategory;
     });
 
-    if (sort === "low") {
+    if (sort === "newest") {
       filtered.sort((a, b) =>
-        (a.estimated_price ?? Infinity) -
-        (b.estimated_price ?? Infinity));
+        new Date(b.created_at) - new Date(a.created_at)
+      );
+    } else if (sort === "oldest") {
+      filtered.sort((a, b) =>
+        new Date(a.created_at) - new Date(b.created_at)
+      );
+    } else if (sort === "low") {
+      filtered.sort((a, b) =>
+        Number(a.estimated_price || 0) - Number(b.estimated_price || 0)
+      );
     } else if (sort === "high") {
       filtered.sort((a, b) =>
-        (b.estimated_price ?? -Infinity) -
-        (a.estimated_price ?? -Infinity));
-    } else {
-      filtered.sort((a, b) =>
-        new Date(b.created_at) - new Date(a.created_at));
+        Number(b.estimated_price || 0) - Number(a.estimated_price || 0)
+      );
     }
 
-    wishGrid.replaceChildren();
-
-    resultCount.textContent = filtered.length +
-      (filtered.length === 1 ? " wish found" : " wishes found");
+    grid.innerHTML = "";
 
     if (filtered.length === 0) {
-      addText(wishGrid, "div", "empty",
-        allWishes.length === 0
-          ? "There aren't any approved wishes to explore yet. Check back later!"
-          : "No wishes match your search. Try changing your filters.");
+      message.textContent = wishes.length === 0
+        ? "There are no approved wishes yet."
+        : "No wishes match your search.";
       return;
     }
 
+    message.textContent = `${filtered.length} wish${filtered.length === 1 ? "" : "es"} found.`;
+
     filtered.forEach(wish => {
-      wishGrid.appendChild(createWishCard(wish));
+      const isMine = currentUser && wish.owner_id === currentUser.id;
+      const isReserved = reservedWishIds.has(wish.id);
+      const isMyOffer = myClaimIds.has(wish.id);
+
+      let buttonHTML = "";
+
+      if (isMine) {
+        buttonHTML = `<button disabled>Your Wish</button>`;
+      } else if (isMyOffer) {
+        buttonHTML = `<button disabled>Offer Submitted</button>`;
+      } else if (isReserved) {
+        buttonHTML = `<button class="reserved-button" disabled>Reserved</button>`;
+      } else if (!currentUser) {
+        buttonHTML = `<button onclick="goToAccount()">Log In to Offer a Gift</button>`;
+      } else {
+        buttonHTML = `
+          <button onclick="offerGift('${wish.id}', this)">
+            I Want to Give
+          </button>
+        `;
+      }
+
+      let productLink = "";
+      if (wish.product_url) {
+        try {
+          const url = new URL(wish.product_url);
+          if (url.protocol === "https:") {
+            productLink = `
+              <p>
+                <a class="product-link"
+                   href="${escapeHTML(url.href)}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                  View Item
+                </a>
+              </p>
+            `;
+          }
+        } catch (error) {
+          productLink = "";
+        }
+      }
+
+      const card = document.createElement("article");
+      card.className = "wish-card";
+
+      card.innerHTML = `
+        <div>
+          <span class="tag">${escapeHTML(wish.category)}</span>
+          <span class="tag">${escapeHTML(wish.wish_type)}</span>
+          <h2>${escapeHTML(wish.title)}</h2>
+          <p class="description">${escapeHTML(wish.description)}</p>
+          ${
+            wish.estimated_price !== null
+              ? `<p class="price">Estimated price: $${Number(wish.estimated_price).toFixed(2)}</p>`
+              : ""
+          }
+          ${productLink}
+        </div>
+        <div class="card-bottom">
+          ${buttonHTML}
+        </div>
+      `;
+
+      grid.appendChild(card);
     });
   }
 
-  async function loadWishes() {
-    const { data: userData } = await client.auth.getUser();
-    currentUser = userData?.user || null;
-
-    if (currentUser) {
-      const { data: claims, error: claimsError } = await client
-        .from("gift_claims")
-        .select("wish_id")
-        .eq("giver_id", currentUser.id);
-
-      if (!claimsError && claims) {
-        myClaims = new Set(claims.map(claim => claim.wish_id));
-      }
-    }
-
-    const { data, error } = await client
-      .from("wishes")
-      .select("id, owner_id, title, category, wish_type, estimated_price, description, product_url, created_at")
-      .eq("status", "approved")
-      .order("created_at", { ascending: false });
-
-    if (error) {
-      resultCount.textContent = "Couldn't load wishes";
-      wishGrid.replaceChildren();
-      addText(wishGrid, "div", "empty error",
-        "There was a problem loading wishes: " + error.message);
+  async function offerGift(wishId, button) {
+    if (!currentUser) {
+      window.location.href = "account.html";
       return;
     }
 
-    allWishes = data || [];
-    updateCategories();
-    renderWishes();
+    if (reservedWishIds.has(wishId)) {
+      button.textContent = "Reserved";
+      button.disabled = true;
+      return;
+    }
+
+    const confirmed = window.confirm(
+      "Would you like to offer to give this wish? This does not mean a gift has been delivered. Any real arrangement must involve a trusted adult."
+    );
+
+    if (!confirmed) return;
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    const { error } = await client
+      .from("gift_claims")
+      .insert({
+        wish_id: wishId,
+        giver_id: currentUser.id,
+        status: "reserved"
+      });
+
+    if (error) {
+      console.error(error);
+
+      if (error.code === "23505") {
+        reservedWishIds.add(wishId);
+        button.textContent = "Reserved";
+        button.classList.add("reserved-button");
+        button.disabled = true;
+      } else {
+        button.textContent = "Try Again";
+        button.disabled = false;
+        alert("Your offer could not be submitted. Please try again.");
+      }
+
+      return;
+    }
+
+    reservedWishIds.add(wishId);
+    myClaimIds.add(wishId);
+    button.textContent = "Offer Submitted";
+    button.disabled = true;
+  }
+
+  function goToAccount() {
+    window.location.href = "account.html";
   }
 
   searchInput.addEventListener("input", renderWishes);
