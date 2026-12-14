@@ -5,118 +5,346 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Wishes | WISH WELL</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; background: #f8f7f5; color: #171717; font-family: 'DM Sans', sans-serif; }
-    header { background: #111; color: white; padding: 22px 7%; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
-    .logo { color: white; text-decoration: none; font-family: 'Playfair Display', serif; font-size: 25px; letter-spacing: 3px; }
-    nav { display: flex; gap: 24px; flex-wrap: wrap; }
-    nav a { color: #ddd; text-decoration: none; font-size: 13px; }
-    nav a:hover { color: white; }
-    main { width: min(1050px, 90%); margin: 65px auto; }
-    .eyebrow { font-size: 11px; letter-spacing: 3px; color: #777; text-transform: uppercase; }
-    h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 500; }
-    h1 { font-size: clamp(40px, 7vw, 60px); margin: 12px 0; }
-    .intro { color: #666; line-height: 1.8; max-width: 650px; }
-    .top { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin: 35px 0; }
-    .button { display: inline-block; background: #111; color: white; padding: 15px 23px; text-decoration: none; font-size: 11px; letter-spacing: 1.5px; }
-    .button:hover { background: #333; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 35px; }
-    .stat { background: white; border: 1px solid #e7e5e1; padding: 22px; }
-    .stat strong { display: block; font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 500; }
-    .stat span { color: #777; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
-    .section { background: white; border: 1px solid #e7e5e1; padding: 28px; margin-bottom: 25px; }
-    .section h2 { font-size: 26px; margin: 0 0 20px; }
-    .empty { text-align: center; padding: 45px 15px; background: #f5f3f0; }
-    .empty h3 { font-size: 25px; margin: 0 0 10px; }
-    .empty p { color: #777; font-size: 13px; line-height: 1.7; }
-    .wish { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 18px 0; border-top: 1px solid #eee; }
-    .wish h3 { margin: 0 0 6px; font-size: 20px; }
-    .wish p { color: #777; font-size: 12px; margin: 0; }
-    .status { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; border: 1px solid #ddd; padding: 7px 10px; white-space: nowrap; }
-    .notice { background: #eeece8; padding: 20px; color: #666; font-size: 12px; line-height: 1.7; }
-    footer { background: #111; color: #aaa; text-align: center; padding: 30px; font-size: 11px; letter-spacing: 1px; }
-    @media(max-width: 650px) {
-      .stats { grid-template-columns: 1fr; }
-      .section { padding: 20px; }
-      .wish { align-items: flex-start; flex-direction: column; }
+    body {
+      margin: 0;
+      background: #f7f7f5;
+      color: #171717;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      background: #111;
+      color: white;
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+      letter-spacing: 4px;
+      color: white;
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+    }
+    nav a:hover { text-decoration: underline; }
+    main {
+      max-width: 950px;
+      margin: 55px auto;
+      padding: 0 22px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: #777;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(35px, 6vw, 55px);
+      margin: 12px 0;
+    }
+    .intro {
+      color: #666;
+      line-height: 1.7;
+      max-width: 600px;
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 35px 0 20px;
+    }
+    .button {
+      display: inline-block;
+      background: #111;
+      color: white;
+      padding: 13px 20px;
+      text-decoration: none;
+      font-size: 13px;
+      border: 1px solid #111;
+      cursor: pointer;
+    }
+    .button:hover {
+      background: white;
+      color: #111;
+    }
+    .wish-list {
+      display: grid;
+      gap: 16px;
+    }
+    .wish-card {
+      background: white;
+      border: 1px solid #e5e5e2;
+      padding: 24px;
+    }
+    .wish-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .wish-card h2 {
+      margin: 0 0 10px;
+      font-size: 21px;
+    }
+    .meta {
+      color: #777;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .description {
+      line-height: 1.6;
+      color: #444;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin: 18px 0;
+    }
+    .status {
+      display: inline-block;
+      padding: 7px 10px;
+      background: #eee;
+      color: #333;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .status.approved {
+      background: #e4eee5;
+      color: #24522b;
+    }
+    .status.rejected {
+      background: #f5e6e4;
+      color: #8a3028;
+    }
+    .status.pending {
+      background: #f3eddf;
+      color: #70551c;
+    }
+    .product-link {
+      color: #111;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .message {
+      background: white;
+      border: 1px solid #e5e5e2;
+      padding: 25px;
+      color: #666;
+      line-height: 1.7;
+    }
+    .error { color: #a12d24; }
+    .loading { color: #777; }
+    footer {
+      text-align: center;
+      padding: 35px 20px;
+      color: #888;
+      font-size: 12px;
+    }
+    @media (max-width: 600px) {
+      header { padding: 20px; }
+      nav { gap: 12px; }
+      main { margin-top: 35px; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <a class="logo" href="index.html">WISH WELL</a>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="explore.html">Explore</a>
-      <a href="post-wish.html">Post a Wish</a>
-      <a href="give.html">Give a Gift</a>
-    </nav>
-  </header>
 
-  <main>
-    <div class="eyebrow">Your personal space</div>
-    <h1>My Wishes.</h1>
-    <p class="intro">
-      Keep track of your wishes and follow their progress.
-      Your personal wish dashboard will live here.
-    </p>
+<header>
+  <a class="logo" href="index.html">WISH WELL</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="explore.html">Explore</a>
+    <a href="post-wish.html">Post a Wish</a>
+    <a href="give.html">Give</a>
+    <a href="my-wishes.html">My Wishes</a>
+    <a href="account.html">Account</a>
+    <a href="how-it-works.html">How It Works</a>
+    <a href="safety.html">Safety</a>
+  </nav>
+</header>
 
-    <div class="top">
-      <div>
-        <h2>My dashboard</h2>
-        <p class="intro">A place to organize the things you're hoping for.</p>
-      </div>
-      <a class="button" href="post-wish.html">+ POST A WISH</a>
-    </div>
+<main>
+  <div class="eyebrow">Your personal collection</div>
+  <h1>My Wishes</h1>
+  <p class="intro">
+    Keep track of the wishes you've submitted and check their approval status.
+    Only you can see your own pending wishes.
+  </p>
 
-    <div class="stats">
-      <div class="stat">
-        <strong>0</strong>
-        <span>Total wishes</span>
-      </div>
-      <div class="stat">
-        <strong>0</strong>
-        <span>In progress</span>
-      </div>
-      <div class="stat">
-        <strong>0</strong>
-        <span>Fulfilled</span>
-      </div>
-    </div>
+  <div class="top-row">
+    <div id="wish-count">Loading your wishes...</div>
+    <a class="button" href="post-wish.html">+ Post a Wish</a>
+  </div>
 
-    <section class="section">
-      <h2>Your wishes</h2>
+  <div id="message" class="message loading">Checking your account...</div>
+  <div id="wish-list" class="wish-list"></div>
+</main>
 
-      <div class="empty">
-        <h3>No wishes yet.</h3>
-        <p>
-          When you create wishes, they will appear here.<br>
-          Start by sharing something you've been hoping for.
-        </p>
-        <a class="button" href="post-wish.html">CREATE YOUR FIRST WISH</a>
-      </div>
-    </section>
+<footer>
+  WISH WELL · A place for wishes and generosity
+</footer>
 
-    <section class="section">
-      <h2>Recently updated</h2>
-      <p class="intro">
-        Updates to your wishes will appear here once accounts
-        and saved wish data are connected.
-      </p>
-    </section>
+<script>
+  const SUPABASE_URL = "https://biphestrgquvlortnobm.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_xIYvYgqDXNqayWWgKIPIrQ_kLGU-pQs";
 
-    <div class="notice">
-      <strong>Demo version:</strong> This page is currently a visual
-      preview. It does not save wishes or connect to a user account yet.
-      Never include private information such as your address, phone
-      number, school, or passwords in a wish.
-    </div>
-  </main>
+  const client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
 
-  <footer>WISH WELL · A LITTLE KINDNESS GOES A LONG WAY</footer>
+  const message = document.getElementById("message");
+  const wishList = document.getElementById("wish-list");
+  const wishCount = document.getElementById("wish-count");
+
+  function showMessage(text, isError = false) {
+    message.textContent = text;
+    message.className = isError ? "message error" : "message";
+    message.style.display = "block";
+  }
+
+  function addText(parent, tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    element.textContent = text;
+    parent.appendChild(element);
+    return element;
+  }
+
+  function createWishCard(wish) {
+    const card = document.createElement("article");
+    card.className = "wish-card";
+
+    const heading = document.createElement("div");
+    heading.className = "wish-heading";
+
+    const titleArea = document.createElement("div");
+    addText(titleArea, "h2", "", wish.title || "Untitled wish");
+
+    const date = wish.created_at
+      ? new Date(wish.created_at).toLocaleDateString()
+      : "Date unavailable";
+
+    addText(
+      titleArea,
+      "div",
+      "meta",
+      (wish.category || "Uncategorized") +
+      " · " + (wish.wish_type || "Wish") +
+      " · Submitted " + date
+    );
+
+    const status = document.createElement("span");
+    const statusText = String(wish.status || "pending").toLowerCase();
+    status.className = "status " +
+      (["pending", "approved", "rejected"].includes(statusText)
+        ? statusText
+        : "pending");
+    status.textContent = statusText;
+
+    heading.appendChild(titleArea);
+    heading.appendChild(status);
+    card.appendChild(heading);
+
+    if (wish.estimated_price !== null &&
+        wish.estimated_price !== undefined) {
+      addText(
+        card,
+        "div",
+        "meta",
+        "Estimated price: $" + Number(wish.estimated_price).toFixed(2)
+      );
+    }
+
+    if (wish.description) {
+      addText(card, "p", "description", wish.description);
+    }
+
+    if (wish.product_url) {
+      try {
+        const url = new URL(wish.product_url);
+        if (url.protocol === "https:") {
+          const link = document.createElement("a");
+          link.className = "product-link";
+          link.href = url.href;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "View product link";
+          card.appendChild(link);
+        }
+      } catch (error) {
+        // Ignore invalid links.
+      }
+    }
+
+    return card;
+  }
+
+  async function loadWishes() {
+    wishList.replaceChildren();
+    wishCount.textContent = "";
+
+    const { data: userData, error: userError } =
+      await client.auth.getUser();
+
+    if (userError || !userData.user) {
+      showMessage("Please log in to see your wishes.");
+      wishCount.textContent = "Your wishes";
+      const loginLink = document.createElement("a");
+      loginLink.className = "button";
+      loginLink.href = "account.html";
+      loginLink.textContent = "Log In";
+      message.appendChild(document.createTextNode(" "));
+      message.appendChild(loginLink);
+      return;
+    }
+
+    const { data, error } = await client
+      .from("wishes")
+      .select("id, title, category, wish_type, estimated_price, description, product_url, status, created_at")
+      .eq("owner_id", userData.user.id)
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      showMessage("We couldn't load your wishes: " + error.message, true);
+      return;
+    }
+
+    const wishes = data || [];
+    wishCount.textContent =
+      wishes.length + (wishes.length === 1 ? " wish submitted" : " wishes submitted");
+
+    if (wishes.length === 0) {
+      showMessage("You haven't posted any wishes yet. When you submit one, it will appear here.");
+      return;
+    }
+
+    message.style.display = "none";
+
+    wishes.forEach(function(wish) {
+      wishList.appendChild(createWishCard(wish));
+    });
+  }
+
+  loadWishes();
+</script>
+
 </body>
 </html>
